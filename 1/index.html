@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BinBuddy Laos | Draft 1: First Light</title>
+<meta name="description" content="Waste collection for households, businesses and organisations in Vientiane Capital.">
+<link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+:root{
+  --navy:#1E3660; --deep:#122242; --leaf:#3C9648; --leaf-text:#2E7B38; --mint:#78CC7E; --gold:#EDA621;
+  --paper:#F3F7F1; --ink:#16233F; --soft:#47536C; --line:#D3DFD1;
+  --display:"Bricolage Grotesque","Noto Sans Lao Looped",system-ui,sans-serif; --body:"Nunito Sans","Noto Sans Lao Looped",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px); --max:1240px; --ease:cubic-bezier(.23,1,.32,1);
+  --sky-top:#6FA3C9; --sky-bot:#CFE8D6; --hill:#4C8A66; --hill2:#6FA880; --river:#6FB1A8; --river2:#4F958F; --cloud:#F4F8F4; --b:.9; --lamp:0; --star:0;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.0625rem/1.65 var(--body);color:var(--ink);background:var(--paper);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(100%,var(--max));margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--display);line-height:1.04;letter-spacing:-.015em;margin:0;text-wrap:balance}
+p{margin:0}
+.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:4px solid var(--gold)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;gap:20px}
+.brand img{height:62px;width:auto}
+.nav{display:flex;gap:6px;align-items:center}
+.nav a{text-decoration:none;font-weight:700;font-size:.97rem;padding:10px 12px;border-radius:8px;color:var(--navy)}
+.nav a:hover{background:var(--paper)}
+.nav .cta{background:var(--navy);color:#fff;margin-left:8px;padding:11px 20px;border-radius:999px}
+.nav .cta:hover{background:var(--leaf)}
+.burger{display:none;background:none;border:0;width:48px;height:48px;border-radius:10px;cursor:pointer;color:var(--navy)}
+.burger .bar{display:block;width:24px;height:3px;background:currentColor;margin:5px auto;border-radius:2px}
+
+/* hero */
+.hero{position:relative;height:min(88vh,860px);min-height:620px;background:var(--deep);color:#fff;overflow:hidden}
+.stage{position:absolute;inset:0}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,22,46,.92) 0%,rgba(12,22,46,.8) 32%,rgba(12,22,46,.36) 52%,rgba(12,22,46,0) 70%);pointer-events:none}
+.hero-copy{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-start;padding-top:clamp(40px,8vh,92px);pointer-events:none}
+.hero-copy .wrap{width:min(100%,var(--max))}
+.hero-copy .in{max-width:610px;pointer-events:auto}
+.hero h1{font-size:clamp(2.6rem,5.8vw,5.1rem);font-weight:800;font-stretch:86%;letter-spacing:-.012em;text-shadow:0 2px 28px rgba(8,16,36,.6)}
+.hero p.lead{font-size:clamp(1.05rem,1.5vw,1.25rem);margin-top:20px;max-width:32em;text-shadow:0 1px 14px rgba(8,16,36,.7)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;font:800 1rem var(--body);padding:15px 26px;border-radius:999px;background:var(--gold);color:var(--ink);border:2px solid var(--gold);cursor:pointer;transition:background .16s,color .16s,transform .16s var(--ease)}
+.btn:hover{background:#fff;border-color:#fff}
+.btn:active,.pp:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn.ghost:hover{background:#fff;color:var(--navy)}
+.clock{position:absolute;z-index:3;left:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(12,22,46,.97),rgba(12,22,46,.93) 62%,rgba(12,22,46,0));padding:56px 0 20px}
+.clock .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:12px 24px;align-items:center}
+.time{font:800 clamp(2rem,3.6vw,2.8rem)/1 var(--display);font-variant-numeric:tabular-nums;min-width:4.4ch}
+.cap{font-size:.96rem;color:#E1EAF6;min-height:1.6em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#5b6f96,var(--gold) 55%,var(--mint))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#5b6f96,var(--gold) 55%,var(--mint))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid var(--gold);margin-top:-11px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--gold)}
+.pp{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .16s var(--ease),background .16s}
+.pp:hover{background:#fff;color:var(--navy)}
+.stops{display:flex;justify-content:space-between;font-size:.82rem;color:#C9D6EA;margin-top:-4px}
+
+section.s{padding:clamp(64px,8vw,104px) 0}
+.h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;font-stretch:88%}
+.lead2{font-size:1.15rem;color:var(--soft);max-width:36em;margin-top:14px}
+
+.round{background:var(--paper)}
+.stopsrow{position:relative;margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px}
+.stopsrow::before{content:"";position:absolute;left:0;right:0;top:34px;height:6px;background:repeating-linear-gradient(90deg,var(--navy) 0 26px,transparent 26px 44px);opacity:.28;border-radius:3px}
+.stop{position:relative}
+.pin{width:68px;height:68px;border-radius:50%;background:#fff;border:3px solid var(--navy);display:grid;place-items:center;position:relative;z-index:1;transition:background .25s var(--ease),transform .25s var(--ease)}
+.pin svg{width:36px;height:36px}
+.stop:hover .pin{background:var(--gold);transform:translateY(-3px)}
+.stop h3{font-size:1.45rem;font-weight:800;margin-top:22px}
+.stop .who{font-weight:800;color:var(--leaf-text);font-size:.95rem;margin-top:4px}
+.stop p.d{margin-top:10px;color:var(--soft);font-size:1rem}
+.stop .tbc{display:inline-block;margin-top:12px;font-size:.85rem;color:var(--soft);border:1px dashed #98AE97;border-radius:99px;padding:2px 12px}
+.begin{margin-top:64px;background:var(--navy);color:#fff;border-radius:22px;padding:30px clamp(22px,3vw,44px);display:grid;grid-template-columns:auto 1fr 1fr 1fr 1fr;gap:20px 28px;align-items:start}
+.begin h3{font-size:1.5rem;font-weight:800;max-width:5.5em}
+.begin .b{position:relative;padding-left:22px;font-size:.98rem;color:#DCE6F5}
+.begin .b::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.begin b{display:block;color:#fff;font-family:var(--display);font-size:1.12rem;font-weight:700}
+
+.days{background:linear-gradient(180deg,var(--deep) 0%,#24406F 70%,#34557F 100%);color:#fff}
+.days .lead2{color:#D5E0F1}
+.dgrid{margin-top:40px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.dlist{display:grid;gap:10px;border:0;padding:0;margin:0}
+.dlist legend{font-weight:800;margin-bottom:12px;padding:0}
+.dlist input{position:absolute;opacity:0;pointer-events:none}
+.dlist span{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border:2px solid #fff;border-radius:14px;font:700 1.2rem var(--display);cursor:pointer;background:#fff;color:var(--ink);transition:background .2s,color .2s}
+.dlist span::after{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor}
+.dlist input:checked+span{background:var(--gold);border-color:var(--gold)}
+.dlist input:checked+span::after{background:var(--navy);border-color:var(--navy)}
+.dlist input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}
+.sched{background:#fff;color:var(--ink);border-radius:20px;padding:clamp(22px,3vw,34px)}
+.tag{display:inline-block;background:var(--gold);color:var(--ink);font-weight:800;font-size:.85rem;padding:3px 12px;border-radius:99px}
+.sched h3{font-size:1.9rem;font-weight:800;margin:12px 0 0}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:20px 0}
+.week div{aspect-ratio:1/.9;border-radius:12px;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:#6B778F;font-size:.95rem;transition:background .3s,color .3s,border-color .3s}
+.week div.on{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.sched dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
+.sched dt{font-weight:800}.sched dd{margin:0}
+.fine{font-size:.92rem;color:var(--soft);margin-top:14px}
+
+.feature{position:relative;min-height:clamp(360px,44vw,620px);display:flex;align-items:flex-end;overflow:hidden;background:#122242}
+.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,28,56,.85),rgba(14,28,56,.1) 70%)}
+.feature .wrap{position:relative;z-index:2;padding-bottom:clamp(30px,5vw,64px)}
+.feature .ft{font:800 clamp(2.4rem,6.4vw,6rem)/1 var(--display);color:#fff;max-width:11em;letter-spacing:-.03em;margin:0}
+.feature .fs{color:#E4ECF8;margin:16px 0 0;font-size:1.15rem;max-width:30em}
+.about{background:#fff}
+.agrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:start}
+.about .big{font:600 clamp(1.5rem,2.5vw,2.05rem)/1.3 var(--display);color:var(--navy);margin-top:22px}
+.vals{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:22px 30px}
+.vals h3{font-size:1.15rem;font-weight:800}.vals p{color:var(--soft);font-size:.97rem;margin-top:4px}
+.vals li{border-top:3px solid var(--mint);padding-top:12px}
+.card{background:var(--navy);color:#fff;border-radius:22px;padding:clamp(24px,3vw,38px)}
+.card h3{font-size:1.7rem;font-weight:800}
+.card dl{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px}
+.card dt{font-weight:800;color:var(--gold)}.card dd{margin:0;color:#D5E0F1}
+.card .btn{margin-top:26px}
+footer{background:var(--deep);color:#D5E0F1;padding:44px 0 26px}
+footer .g{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+footer img{height:84px;width:auto}
+footer h2{font:800 1rem var(--display);color:#fff;margin-bottom:10px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+footer .small{font-size:.85rem;margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);color:#AFC0DC}
+.boat{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+@media (max-width:900px){
+  .burger{display:block}
+  .nav{position:absolute;top:84px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px var(--pad) 22px;border-bottom:4px solid var(--gold);display:none;gap:2px}
+  .nav-open .nav{display:flex}
+  .nav a{padding:14px 10px;font-size:1.05rem}.nav .cta{margin:8px 0 0;text-align:center}
+  .brand img{height:50px}
+  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
+  .stage{position:relative;height:560px}
+  .stage::after{background:linear-gradient(180deg,rgba(12,22,46,.62),rgba(12,22,46,.35) 55%,rgba(12,22,46,0))}
+  .clock{position:relative;background:#0E1A34;padding:20px 0 24px}
+  .clock .wrap{grid-template-columns:1fr auto;grid-template-areas:"t pp" "r r"}
+  .tm{grid-area:t}.pp{grid-area:pp}.rail{grid-area:r}
+  .hero h1{font-size:2.5rem}.btn.ghost{display:none}
+  .stopsrow{grid-template-columns:1fr 1fr;gap:40px 20px}.stopsrow::before{display:none}
+  .begin{grid-template-columns:1fr 1fr}.begin h3{grid-column:1/-1;max-width:none}
+  .dgrid,.agrid,footer .g{grid-template-columns:1fr}
+  .vals{grid-template-columns:1fr}
+}
+@media (max-width:520px){.stopsrow,.begin{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="sr" href="#main">Skip to main content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="BinBuddy Laos, home"><img src="../shared/logo-full.svg" alt="BinBuddy Laos" width="132" height="62"></a>
+    <button class="burger" data-nav-toggle aria-controls="nav" aria-expanded="false"><span class="sr">Open menu</span><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+    <nav class="nav" id="nav" aria-label="Primary"><a href="#round">Services</a><a href="#days">Collection days</a><a href="#about">About</a><a class="cta" href="#contact">Get service</a></nav>
+  </div>
+</header>
+<main id="main"><div id="top"></div>
+<section class="hero" aria-label="Introduction">
+  <div class="stage">
+  <svg class="scene" id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: a BinBuddy collection truck driving along the Mekong riverfront road in Vientiane as the sun comes up.">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky-top)"/><stop offset="1" style="stop-color:var(--sky-bot)"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#FFE6A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE6A3" stop-opacity="0"/></radialGradient>
+      <linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--river)"/><stop offset="1" style="stop-color:var(--river2)"/></linearGradient>
+      <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+      <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+      <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58627A"/><stop offset="1" stop-color="#3E475C"/></linearGradient>
+    </defs>
+    <rect width="1600" height="900" fill="url(#sky)"/>
+    <g id="stars" style="opacity:var(--star)" fill="#fff"><circle cx="140" cy="90" r="2"/><circle cx="330" cy="170" r="1.6"/><circle cx="520" cy="60" r="2.2"/><circle cx="760" cy="150" r="1.5"/><circle cx="980" cy="70" r="2"/><circle cx="1220" cy="140" r="1.8"/><circle cx="1420" cy="80" r="2.2"/><circle cx="1540" cy="200" r="1.5"/><circle cx="640" cy="260" r="1.4"/><circle cx="1330" cy="260" r="1.6"/></g>
+    <circle id="glow" cx="990" cy="520" r="420" fill="url(#glow)" opacity="0"/>
+    <circle id="sun" cx="990" cy="620" r="60" fill="#FFD36A"/>
+    <g id="clouds" style="fill:var(--cloud)" opacity=".8" filter="url(#soft)"><ellipse cx="400" cy="210" rx="190" ry="26"/><ellipse cx="520" cy="190" rx="120" ry="22"/><ellipse cx="1190" cy="160" rx="210" ry="28"/><ellipse cx="1300" cy="140" rx="120" ry="20"/><ellipse cx="820" cy="300" rx="150" ry="18"/></g>
+    <path d="M0 540 C150 500 260 530 400 506 C560 478 640 528 800 508 C960 486 1060 524 1220 500 C1380 480 1500 520 1600 496 L1600 640 L0 640Z" style="fill:var(--hill2)"/>
+    <path d="M0 568 C130 540 250 566 380 548 C520 528 610 568 760 552 C940 534 1040 566 1200 546 C1360 528 1480 560 1600 540 L1600 650 L0 650Z" style="fill:var(--hill)"/>
+    <rect y="560" width="1600" height="90" fill="url(#mist)"/>
+    <rect id="river" y="590" width="1600" height="125" fill="url(#rv)"/>
+    <g id="reflect" opacity="0" transform="translate(-160 0)"><rect x="1100" y="598" width="90" height="5" rx="2.5" fill="#FFE29A"/><rect x="1080" y="614" width="130" height="5" rx="2.5" fill="#FFE29A" opacity=".85"/><rect x="1060" y="632" width="170" height="6" rx="3" fill="#FFE29A" opacity=".7"/><rect x="1040" y="652" width="210" height="6" rx="3" fill="#FFE29A" opacity=".55"/><rect x="1010" y="674" width="270" height="7" rx="3.5" fill="#FFE29A" opacity=".4"/></g>
+    <g stroke="#fff" stroke-width="2" opacity=".22" stroke-linecap="round"><path d="M80 620 h120"/><path d="M300 640 h160"/><path d="M620 612 h100"/><path d="M820 650 h180"/><path d="M1300 626 h140"/><path d="M1450 668 h110"/><path d="M160 684 h200"/></g>
+    <g class="boat" transform="translate(470 585)"><path d="M0 14 C30 22 130 22 170 6 L162 0 C120 12 30 12 6 4Z" fill="#2A2438"/><path d="M60 4 V-12 H100 V4Z" fill="#B24A3A"/><circle cx="118" cy="-6" r="6" fill="#2A2438"/></g>
+    <g id="fg" style="filter:brightness(var(--b))">
+      <rect y="706" width="1600" height="24" fill="#D5D3BE"/><rect y="700" width="1600" height="10" fill="#B9B79F"/>
+      <rect y="672" width="1600" height="30" fill="#C8C6AF"/>
+      <g fill="#B2B09A"><rect x="40" y="672" width="14" height="34"/><rect x="200" y="672" width="14" height="34"/><rect x="360" y="672" width="14" height="34"/><rect x="520" y="672" width="14" height="34"/><rect x="680" y="672" width="14" height="34"/><rect x="840" y="672" width="14" height="34"/><rect x="1000" y="672" width="14" height="34"/><rect x="1160" y="672" width="14" height="34"/><rect x="1320" y="672" width="14" height="34"/><rect x="1480" y="672" width="14" height="34"/></g>
+      <rect y="730" width="1600" height="170" fill="url(#road)"/><rect y="730" width="1600" height="8" fill="#2F3648"/>
+      <g fill="#F4EFD8" opacity=".9"><rect x="40" y="822" width="130" height="6" rx="3"/><rect x="260" y="822" width="130" height="6" rx="3"/><rect x="480" y="822" width="130" height="6" rx="3"/><rect x="700" y="822" width="130" height="6" rx="3"/><rect x="920" y="822" width="130" height="6" rx="3"/><rect x="1140" y="822" width="130" height="6" rx="3"/><rect x="1360" y="822" width="130" height="6" rx="3"/></g>
+      <rect y="884" width="1600" height="16" fill="#C8C6AF"/>
+      <g transform="translate(1030 706)"><path d="M-6 0 C-4 -90 -2 -140 4 -190 L12 -190 C8 -140 8 -90 10 0Z" fill="#6B4F3A"/><path d="M8 -190 C-40 -230 -100 -210 -130 -170 C-90 -200 -50 -205 8 -190Z M8 -190 C50 -236 110 -216 140 -172 C100 -204 60 -208 8 -190Z M8 -190 C-10 -250 30 -280 60 -270 C30 -262 10 -240 8 -190Z M8 -190 C-30 -240 -50 -270 -90 -262 C-60 -252 -30 -230 8 -190Z" fill="#2F7D3A"/></g>
+      <g transform="translate(1250 706) scale(.8)"><path d="M-6 0 C-4 -90 -2 -140 4 -190 L12 -190 C8 -140 8 -90 10 0Z" fill="#6B4F3A"/><path d="M8 -190 C-40 -230 -100 -210 -130 -170 C-90 -200 -50 -205 8 -190Z M8 -190 C50 -236 110 -216 140 -172 C100 -204 60 -208 8 -190Z M8 -190 C-10 -250 30 -280 60 -270 C30 -262 10 -240 8 -190Z" fill="#3B8B44"/></g>
+      <g transform="translate(1160 706)"><path d="M0 0 C-4 -40 4 -70 0 -100 M0 -60 C20 -80 40 -86 56 -104 M0 -70 C-18 -90 -36 -96 -52 -112" stroke="#6B5A4A" stroke-width="9" fill="none" stroke-linecap="round"/><g fill="#2F7D3A"><ellipse cx="60" cy="-112" rx="36" ry="16" transform="rotate(-20 60 -112)"/><ellipse cx="-56" cy="-118" rx="36" ry="16" transform="rotate(20 -56 -118)"/><ellipse cx="0" cy="-124" rx="34" ry="16"/></g><g fill="#fff"><circle cx="44" cy="-126" r="7"/><circle cx="-38" cy="-132" r="7"/><circle cx="8" cy="-138" r="7"/></g><g fill="#F7C948"><circle cx="44" cy="-126" r="3"/><circle cx="-38" cy="-132" r="3"/><circle cx="8" cy="-138" r="3"/></g></g>
+      <g transform="translate(1290 0)">
+        <rect x="0" y="470" width="150" height="236" fill="#E8C468"/><path d="M-10 474 L75 420 L160 474Z" fill="#9C3F2F"/><path d="M-10 474 H160 V482 H-10Z" fill="#7B2F22"/>
+        <g fill="#1E3660" opacity=".85"><rect x="16" y="504" width="34" height="46" rx="2"/><rect x="100" y="504" width="34" height="46" rx="2"/><rect x="16" y="584" width="34" height="46" rx="2"/><rect x="100" y="584" width="34" height="46" rx="2"/></g>
+        <rect x="14" y="552" width="38" height="5" fill="#7B2F22"/><rect x="98" y="552" width="38" height="5" fill="#7B2F22"/>
+        <rect x="52" y="646" width="46" height="60" fill="#5A381F"/><rect x="40" y="636" width="70" height="12" fill="#3C9648"/>
+        <rect x="150" y="520" width="140" height="186" fill="#F2EEDF"/><path d="M142 524 L220 478 L298 524Z" fill="#B24A3A"/>
+        <g fill="#1E3660" opacity=".85"><rect x="166" y="552" width="30" height="46" rx="2"/><rect x="244" y="552" width="30" height="46" rx="2"/></g>
+        <rect x="168" y="632" width="104" height="74" fill="#CFE0EA"/><rect x="176" y="640" width="88" height="66" fill="#1E3660" opacity=".55"/><path d="M160 632 H280 L270 612 H170Z" fill="#EDA621"/>
+      </g>
+      <g id="lamps"><g fill="#2A3550"><rect x="840" y="560" width="8" height="146"/><rect x="1470" y="560" width="8" height="146"/></g>
+        <g style="opacity:var(--lamp)"><circle cx="844" cy="552" r="70" fill="#FFD98A" opacity=".38"/><circle cx="1474" cy="552" r="70" fill="#FFD98A" opacity=".38"/></g>
+        <circle cx="844" cy="552" r="11" fill="#FFE9B8"/><circle cx="1474" cy="552" r="11" fill="#FFE9B8"/></g>
+      <g id="bins"><g transform="translate(1000 676)"><rect width="30" height="38" rx="4" fill="#3C9648"/><rect x="-3" y="-6" width="36" height="9" rx="3" fill="#2E7B38"/></g><g transform="translate(1040 680)"><rect width="26" height="34" rx="4" fill="#1E3660"/><rect x="-3" y="-6" width="32" height="9" rx="3" fill="#122242"/></g><g transform="translate(1400 676)"><rect width="30" height="38" rx="4" fill="#EDA621"/><rect x="-3" y="-6" width="36" height="9" rx="3" fill="#B97C06"/></g></g>
+      <g id="moto" transform="translate(900 770)"><circle cx="14" cy="40" r="15" fill="#171B28"/><circle cx="82" cy="40" r="15" fill="#171B28"/><path d="M14 40 L40 18 H66 L82 40 M40 18 L30 4 H46" stroke="#C9302C" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="38" y="-6" width="14" height="26" rx="6" fill="#2A3550"/><circle cx="46" cy="-14" r="9" fill="#E7B58B"/><path d="M37 -16 A9 9 0 0 1 55 -16Z" fill="#1E3660"/></g>
+      <g id="truck" transform="translate(-600 548) scale(1.2)">
+        <ellipse cx="190" cy="100" rx="330" ry="120" fill="#FFE2A6" opacity=".26"/><ellipse cx="190" cy="168" rx="230" ry="12" fill="#000" opacity=".28"/>
+        <path d="M-12 22 Q-12 6 4 6 H258 V150 H-12Z" fill="#335DA0" stroke="#fff" stroke-opacity=".55" stroke-width="2.5"/><path d="M-8 10 Q-8 8 4 8 H256" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+        <path d="M-12 140 H258 V150 H-12Z" fill="#122242"/>
+        <path d="M-26 40 Q-26 30 -16 30 H-6 V132 H-26Z" fill="#2C4A7C"/><path d="M-26 70 H-6 M-26 100 H-6" stroke="#122242" stroke-width="3"/>
+        <rect x="-12" y="92" width="270" height="16" fill="#EDA621"/>
+        <g transform="translate(86 14) scale(.095)"><path d="M82 555 C200 570 280 640 320 740 L385 905 C230 870 100 720 82 555Z" fill="#fff" transform="translate(0 -385)"/><path d="M728 555 C610 570 530 640 490 740 L425 905 C580 870 710 720 728 555Z" fill="#fff" transform="translate(0 -385)"/><path d="M405 0 C470 85 500 215 495 315 C490 415 450 495 405 520 C360 495 320 415 315 315 C310 215 340 85 405 0Z" fill="#78CC7E"/></g>
+        <text x="130" y="74" font-family="Nunito Sans,sans-serif" font-weight="800" font-size="17" fill="#fff">BinBuddy Laos</text>
+        <rect x="258" y="26" width="26" height="124" fill="#122242"/>
+        <path d="M284 34 H336 Q352 34 360 52 L382 100 V150 H284Z" fill="#3C9648"/>
+        <path d="M296 46 H334 Q343 46 349 58 L364 92 H296Z" fill="#CFEBF7"/><path d="M296 46 H312 L304 92 H296Z" fill="#fff" opacity=".45"/>
+        <rect x="284" y="104" width="98" height="8" fill="#2E7B38"/><rect x="372" y="116" width="14" height="14" rx="3" fill="#FFE9B8"/>
+        <rect x="376" y="132" width="12" height="18" fill="#122242"/><rect x="318" y="26" width="26" height="9" rx="3" fill="#EDA621"/>
+        <path d="M-12 22 L-26 12 V28Z" fill="#122242"/><rect x="-30" y="132" width="26" height="22" rx="3" fill="#122242"/>
+        <g fill="#0E1626"><circle cx="64" cy="156" r="28"/><circle cx="148" cy="156" r="28"/><circle cx="330" cy="156" r="28"/></g><g fill="#C9D1DD"><circle cx="64" cy="156" r="12"/><circle cx="148" cy="156" r="12"/><circle cx="330" cy="156" r="12"/></g>
+        <g transform="translate(-52 70)"><circle cx="10" cy="0" r="10" fill="#E2B088"/><path d="M-2 -4 A12 12 0 0 1 22 -4Z" fill="#EDA621"/><path d="M0 10 H20 L22 56 H-2Z" fill="#3C9648"/><rect x="2" y="56" width="7" height="22" fill="#1E3660"/><rect x="12" y="56" width="7" height="22" fill="#1E3660"/></g>
+      </g>
+    </g>
+  </svg>
+  <div class="hero-copy"><div class="wrap"><div class="in">
+    <h1>Your street, cleared before the day heats up.</h1>
+    <p class="lead">Almost 20 years of scheduled and on-call waste collection for households, businesses and organisations across Vientiane Capital.</p>
+    <div class="btns"><a class="btn" href="#contact">Get service</a><a class="btn ghost" href="#days">See sample collection days</a></div>
+  </div></div></div>
+  </div>
+  <div class="clock"><div class="wrap">
+    <div class="tm"><div class="time" id="clockTime" aria-hidden="true">05:30</div></div>
+    <div class="rail">
+      <label for="tod" class="sr">Time of the morning round</label>
+      <input type="range" id="tod" min="0" max="1000" value="450" aria-describedby="clockCap">
+      <div class="stops" aria-hidden="true"><span>Before sunrise</span><span>Sunrise</span><span>Mid-morning</span></div>
+      <p class="cap" id="clockCap"></p>
+    </div>
+    <button class="pp" id="pp" type="button" aria-label="Pause the morning animation" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g id="ppPause"><rect x="4" y="3" width="4" height="14" rx="1" fill="currentColor"/><rect x="12" y="3" width="4" height="14" rx="1" fill="currentColor"/></g><path id="ppPlay" d="M5 3 L17 10 L5 17Z" fill="currentColor" style="display:none"/></svg></button>
+  </div></div>
+</section>
+
+<section class="s round" id="round">
+  <div class="wrap">
+    <h2 class="h2">One round, four kinds of stop</h2>
+    <p class="lead2">The same crew and the same standards, whether it is a family gate, a shopfront or a bulky sofa. Specific schedules and terms are confirmed when you sign up.</p>
+    <div class="stopsrow">
+      <article class="stop"><div class="pin"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 17 L18 5 L32 17" fill="none" stroke="#1E3660" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="8" y="17" width="20" height="14" fill="#78CC7E"/><rect x="15" y="22" width="7" height="9" fill="#1E3660"/></svg></div><h3>Households</h3><p class="who">Homes and tenants</p><p class="d">Regular pickup from your gate, so bins never overflow and the lane stays clear.</p><span class="tbc">Days: to be confirmed</span></article>
+      <article class="stop"><div class="pin"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 14 H32 L30 7 H6Z" fill="#EDA621"/><rect x="6" y="14" width="24" height="17" fill="#fff" stroke="#1E3660" stroke-width="3"/><rect x="14" y="20" width="8" height="11" fill="#3C9648"/></svg></div><h3>Businesses</h3><p class="who">Shops, offices, restaurants</p><p class="d">A steady round that fits your opening hours, with agreed bins and agreed times.</p><span class="tbc">Terms: to be confirmed</span></article>
+      <article class="stop"><div class="pin"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="12" width="20" height="12" rx="2" fill="#1E3660"/><rect x="23" y="16" width="10" height="8" fill="#3C9648"/><circle cx="10" cy="27" r="4" fill="#122242"/><circle cx="27" cy="27" r="4" fill="#122242"/><rect x="6" y="6" width="12" height="6" fill="#EDA621"/></svg></div><h3>Bulky items</h3><p class="who">On call, when it won't fit a bin</p><p class="d">Old furniture, offcuts and mattresses, collected when you book a pickup.</p><span class="tbc">Booking: to be confirmed</span></article>
+      <article class="stop"><div class="pin"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 5 L26 18 H10Z" fill="#3C9648"/><path d="M29 24 L22 12 L18 19Z" fill="#78CC7E" transform="rotate(120 18 18)"/><path d="M7 24 L14 12 L18 19Z" fill="#1E3660" transform="rotate(-120 18 18) translate(0 2)"/></svg></div><h3>Recycling support</h3><p class="who">For people who like to sort</p><p class="d">Help with what can be recycled and where to take it.</p><span class="tbc">Drop-off points: to be confirmed</span></article>
+    </div>
+    <div class="begin">
+      <h3>Starting is simple</h3>
+      <div class="b"><b>Tell us where</b>Send your address and what you need collected.</div>
+      <div class="b"><b>We set it up</b>Your service is arranged to suit you.</div>
+      <div class="b"><b>Get your days</b>We confirm days and a time window.</div>
+      <div class="b"><b>Bins out</b>Put them out as agreed. We do the rest.</div>
+    </div>
+  </div>
+</section>
+
+<section class="feature" aria-label="Photograph of the Mekong at Vientiane">
+  <img src="../shared/img/riverfront.jpg" alt="Heavy cloud and late sun over the Mekong riverbank at Vientiane" width="2000" height="765" loading="lazy">
+  <div class="wrap"><p class="ft">Almost 20 years of early mornings.</p><p class="fs">Waste collection for the homes, shops and offices of Vientiane Capital.</p></div>
+</section>
+
+<section class="s days" id="days">
+  <div class="wrap">
+    <h2 class="h2">Know your collection days</h2>
+    <p class="lead2">Choose a district to see how a collection week looks. These districts and days are samples that show the format; your confirmed schedule is sent when you sign up.</p>
+    <div class="dgrid">
+      <fieldset class="dlist"><legend>Sample districts</legend>
+        <label><input type="radio" name="d" value="0" checked><span>Chanthabuly</span></label>
+        <label><input type="radio" name="d" value="1"><span>Sikhottabong</span></label>
+        <label><input type="radio" name="d" value="2"><span>Xaysetha</span></label>
+        <label><input type="radio" name="d" value="3"><span>Sisattanak</span></label>
+      </fieldset>
+      <div class="sched" role="region" aria-live="polite" aria-label="Sample schedule result">
+        <span class="tag">Sample data</span><h3 id="sName">Chanthabuly</h3>
+        <div class="week" id="week" aria-hidden="true"></div>
+        <dl><dt>Days</dt><dd id="sDays"></dd><dt>Time</dt><dd id="sTime"></dd><dt>Before pickup</dt><dd id="sPrep"></dd></dl>
+        <p class="fine">Large or bulky items may need a separate arrangement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s about" id="about">
+  <div class="wrap agrid">
+    <div>
+      <h2 class="h2">Almost 20 years on Vientiane's streets</h2>
+      <p class="big">We collect scheduled and on-call waste for households, businesses and organisations across Vientiane Capital, and we plan to be doing it long after the next sunrise.</p>
+      <ul class="vals">
+        <li><h3>Local to the capital</h3><p>Our work is focused on Vientiane Capital's homes, shops and organisations.</p></li>
+        <li><h3>Dependable days</h3><p>Collection built around clear pickup schedules.</p></li>
+        <li><h3>Someone to ask</h3><p>A team ready for questions, schedule changes and enquiries.</p></li>
+        <li><h3>Handled with care</h3><p>Waste managed with respect for the community and the environment.</p></li>
+      </ul>
+    </div>
+    <div class="card" id="contact">
+      <h3>Arrange a collection</h3>
+      <p style="margin-top:10px;color:#D5E0F1">Tell us where you are and what you need. We will get back to you about service.</p>
+      <dl><dt>Phone</dt><dd>To be confirmed</dd><dt>Messaging</dt><dd>To be confirmed</dd><dt>Email</dt><dd>To be confirmed</dd><dt>Office</dt><dd>To be confirmed</dd></dl>
+      <a class="btn" href="#top">Get service</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="g">
+      <div><img src="../shared/logo-full-dark.svg" alt="BinBuddy Laos" width="179" height="84"><p style="margin-top:14px;max-width:26em">Waste collection for households, businesses and organisations in Vientiane Capital.</p></div>
+      <nav aria-label="Footer"><h2>Explore</h2><ul><li><a href="#round">Services</a></li><li><a href="#days">Collection days</a></li><li><a href="#about">About</a></li></ul></nav>
+      <div><h2>Contact</h2><ul><li>Phone: to be confirmed</li><li>Email: to be confirmed</li></ul></div>
+    </div>
+    <p class="small">Design draft 1 of 10, improved. Theme concept. Hero is illustration; river photo: Stefan Fussan, CC BY-SA 3.0, Wikimedia Commons. Schedules shown are samples.</p>
+  </div>
+</footer>
+<script src="../shared/common.js"></script>
+<script>
+(function(){
+  var svg=document.getElementById('scene');
+  var K=[{top:'#0E1B36',bot:'#1E3660',hill:'#0F1E3A',hill2:'#17294A',river:'#14274A',river2:'#0E1D3A',cloud:'#2A3F66',b:.42,star:1,lamp:1},
+         {top:'#2B4A7A',bot:'#F2B55A',hill:'#2A4A63',hill2:'#4B5F7C',river:'#C9944E',river2:'#7C6A5A',cloud:'#F6C58A',b:.62,star:.25,lamp:.7},
+         {top:'#6FA3C9',bot:'#CFE8D6',hill:'#4C8A66',hill2:'#7FB08A',river:'#6FB1A8',river2:'#4F958F',cloud:'#F4F8F4',b:.9,star:0,lamp:0},
+         {top:'#8CC4E6',bot:'#E4F3E6',hill:'#3C8A4F',hill2:'#6FAF86',river:'#7DC3B5',river2:'#5BA39C',cloud:'#FFFFFF',b:1,star:0,lamp:0}];
+  var CAP=['Before sunrise. Lamps are still on and bins are going out to the kerb.','First light. The truck leaves the depot for the river road.','Sunrise over the Mekong. The round is under way.','Mid-morning. Bins are back in and the street is clear.'];
+  var T0=320,T1=570;
+  function hex(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+  function mixc(a,b,f){var x=hex(a),y=hex(b);return 'rgb('+x.map(function(v,i){return Math.round(v+(y[i]-v)*f)}).join(',')+')'}
+  function num(a,b,f){return a+(b-a)*f}
+  var sun=document.getElementById('sun'),glow=document.getElementById('glow'),refl=document.getElementById('reflect'),truck=document.getElementById('truck'),moto=document.getElementById('moto');
+  var time=document.getElementById('clockTime'),cap=document.getElementById('clockCap'),rng=document.getElementById('tod');
+  function set(t){
+    t=Math.max(0,Math.min(1,t));var p=t*3,i=Math.min(2,Math.floor(p)),f=p-i,a=K[i],b=K[i+1],st=svg.style;
+    st.setProperty('--sky-top',mixc(a.top,b.top,f));st.setProperty('--sky-bot',mixc(a.bot,b.bot,f));st.setProperty('--hill',mixc(a.hill,b.hill,f));st.setProperty('--hill2',mixc(a.hill2,b.hill2,f));
+    st.setProperty('--river',mixc(a.river,b.river,f));st.setProperty('--river2',mixc(a.river2,b.river2,f));st.setProperty('--cloud',mixc(a.cloud,b.cloud,f));
+    st.setProperty('--b',num(a.b,b.b,f).toFixed(3));st.setProperty('--star',num(a.star,b.star,f).toFixed(3));st.setProperty('--lamp',num(a.lamp,b.lamp,f).toFixed(3));
+    var rise=Math.min(1,Math.max(0,(t-.12)/.6)),sy=640-rise*(640-250);
+    sun.setAttribute('cy',sy);glow.setAttribute('cy',sy);glow.setAttribute('opacity',Math.min(1,rise*1.6)*(1-Math.max(0,(t-.85)/.15)*.6));
+    refl.setAttribute('opacity',Math.min(1,rise*1.4)*(1-Math.max(0,(t-.8)/.2)));
+    truck.setAttribute('transform','translate('+(-620+Math.min(1,t/.95)*2300).toFixed(1)+' 548) scale(1.2)');
+    moto.setAttribute('transform','translate('+(1700-t*2100).toFixed(1)+' 770)');
+    var m=Math.round(num(T0,T1,t));time.textContent=('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2);
+    var ph=t<.2?0:t<.5?1:t<.8?2:3;if(cap.textContent!==CAP[ph]){cap.textContent=CAP[ph];rng.setAttribute('aria-valuetext',time.textContent+'. '+CAP[ph]);}
+    rng.value=Math.round(t*1000);
+  }
+  var t=.5,dir=1,playing=!(window.BB&&BB.reduceMotion()),hold=0,last=0,raf=0;
+  var pp=document.getElementById('pp'),pa=document.getElementById('ppPause'),pl=document.getElementById('ppPlay');
+  function ui(){pp.setAttribute('aria-pressed',playing?'false':'true');pp.setAttribute('aria-label',playing?'Pause the morning animation':'Play the morning animation');pa.style.display=playing?'':'none';pl.style.display=playing?'none':'';}
+  function tick(ts){var dt=Math.min(.1,(ts-last)/1000);last=ts;
+    if(playing){if(hold>0){hold-=dt}else{t+=dir*dt*(dir>0?1/24:1/7);if(t>=1){t=1;dir=-1;hold=2.5}else if(t<=0){t=0;dir=1;hold=1.2}set(t)}}
+    raf=requestAnimationFrame(tick)}
+  rng.addEventListener('input',function(){playing=false;ui();t=rng.value/1000;dir=1;set(t)});
+  pp.addEventListener('click',function(){playing=!playing;ui();if(playing&&t>=1)t=0});
+  var calm=window.BB&&BB.reduceMotion();
+  set(t);ui();if(!calm){raf=requestAnimationFrame(function(ts){last=ts;tick(ts)})}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(!e[0].isIntersecting){cancelAnimationFrame(raf);raf=0}else if(!raf&&!calm){last=performance.now();raf=requestAnimationFrame(tick)}}).observe(svg)}
+  var S=BB.sample,week=document.getElementById('week');
+  week.innerHTML=S.dayNames.map(function(d){return '<div>'+d+'</div>'}).join('');
+  function show(i){var d=S.districts[i],p=S.patterns[d.p];document.getElementById('sName').textContent=d.name;
+    [].forEach.call(week.children,function(c,k){c.classList.toggle('on',p.days.indexOf(k)>-1)});
+    document.getElementById('sDays').textContent=p.label;document.getElementById('sTime').textContent=p.time;document.getElementById('sPrep').textContent=p.prep}
+  [].forEach.call(document.querySelectorAll('input[name=d]'),function(r){r.addEventListener('change',function(){show(+r.value)})});show(0);
+})();
+</script>
+</body>
+</html>

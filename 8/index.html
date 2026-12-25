@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BinBuddy Laos | Draft 8: The Route</title>
+<link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+:root{--navy:#1E3660;--ink:#14233F;--leaf:#2E7B38;--gold:#EDA621;--paper:#F3F6F2;--river:#CFE3EF;--soft:#4E5C76;--h:"Sora","Noto Sans Lao Looped",system-ui,sans-serif;--b:"Nunito Sans","Noto Sans Lao Looped",system-ui,sans-serif;--pad:clamp(20px,5vw,80px);--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.7 var(--b);overflow-x:hidden}
+img,svg{display:block;max-width:100%}a{color:inherit}p{margin:0}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--h);margin:0;font-weight:600;line-height:1.08;letter-spacing:-.03em}
+header{position:fixed;left:0;right:0;top:0;z-index:40;background:rgba(243,246,242,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(30,54,96,.12)}
+header .in{display:flex;align-items:center;justify-content:space-between;height:88px;padding:0 var(--pad)}
+.brand img{height:60px;width:auto}
+nav{display:flex;gap:32px;align-items:center}
+nav a{text-decoration:none;font-weight:700;padding:6px 0;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 2px no-repeat;transition:background-size .3s var(--ease)}
+nav a:hover{background-size:100% 2px}
+nav a.cta{background:var(--navy);color:#fff;padding:11px 22px;border-radius:999px}nav a.cta:hover{background:var(--leaf)}
+.burger{display:none;width:48px;height:48px;border:1.5px solid var(--navy);border-radius:50%;background:none;color:var(--navy);cursor:pointer}
+.burger i{display:block;width:20px;height:2px;background:currentColor;margin:5px auto}
+.route{position:relative}
+#map{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.stop{position:relative;z-index:2;min-height:88vh;display:flex;align-items:center;padding:120px var(--pad) 60px}
+.stop.first{min-height:100vh}.stop.first .c{max-width:760px}
+.stop .c{max-width:560px;position:relative;z-index:2}
+.num{position:absolute;top:50%;right:3vw;transform:translateY(-50%);font:700 clamp(10rem,30vw,30rem)/1 var(--h);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(30,54,96,.2);pointer-events:none;z-index:1;user-select:none}
+.stop.right .num{right:auto;left:3vw}
+.stop.first .num{-webkit-text-stroke-color:rgba(30,54,96,.28)}
+.stop.right .c{margin-left:auto}
+.stop .tag{display:inline-flex;align-items:center;gap:10px;font:700 .78rem var(--h);letter-spacing:.14em;text-transform:uppercase;color:var(--leaf);margin-bottom:18px}
+.stop .tag i{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(237,166,33,.3)}
+.stop h1{font-size:clamp(2.8rem,6.6vw,6.4rem);color:var(--navy)}
+.stop h2{font-size:clamp(2rem,3.6vw,3.2rem);color:var(--navy)}
+.stop p.lead{margin-top:22px;font-size:1.18rem;color:var(--soft)}
+.btns{display:flex;gap:24px;align-items:center;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font:600 .98rem var(--h);padding:16px 30px;background:var(--navy);color:#fff;border-radius:999px;transition:background .16s,transform .16s var(--ease)}
+.btn:hover{background:var(--leaf)}.btn:active{transform:scale(.97)}
+.tl{font-weight:800;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:6px}
+.panel{background:#fff;border:1px solid rgba(30,54,96,.14);border-radius:18px;padding:28px 30px;box-shadow:0 18px 50px rgba(20,35,63,.1);margin-top:26px}
+.panel h3{font-size:1.25rem;color:var(--navy)}
+.panel p{color:var(--soft);margin-top:6px;font-size:1rem}
+.panel small{display:block;margin-top:10px;font-weight:700;color:var(--leaf);font-size:.84rem}
+.chips{display:grid;gap:14px;margin-top:26px}
+.chips .panel{margin:0;display:grid;grid-template-columns:44px 1fr;gap:4px 18px;align-items:start;transition:transform .5s var(--ease)}
+.chips .panel:hover{transform:translateX(8px)}
+.chips small{grid-column:2;margin-top:2px}
+.chips .no{grid-row:1/3;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font:700 1rem var(--h);display:grid;place-items:center}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:16px 26px;margin-top:26px}
+.vals div{border-top:3px solid var(--gold);padding-top:10px}.vals h3{font-size:1.1rem;color:var(--navy)}.vals p{font-size:.96rem;color:var(--soft)}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;margin:18px 0 22px}.contact dt{font-weight:800;color:var(--leaf)}.contact dd{margin:0;color:var(--soft)}
+footer{position:relative;z-index:3;background:var(--ink);color:#C9D6EA;padding:38px var(--pad) 24px}
+footer .g{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:76px;width:auto}
+footer .small{font-size:.84rem;color:#9FB0CC;margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+@media (max-width:900px){
+ header .in{height:78px}.brand img{height:50px}.burger{display:block}
+ nav{display:none;position:absolute;left:0;right:0;top:78px;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--pad) 20px}
+ .nav-open nav{display:flex}nav a{padding:14px 0;border-bottom:1px solid #E1E6EE}nav a.cta{text-align:center;margin-top:12px}
+ .num{font-size:12rem;top:90px;transform:none;opacity:.7}
+ .stop,.stop.first{min-height:0;padding-top:130px;padding-bottom:50px}.stop.right .c{margin-left:0}
+ .stop .c{background:rgba(243,246,242,.88);padding:6px 0;max-width:none}
+ .vals{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}
+.still .stop{min-height:880px}.still .stop.first{min-height:900px}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <a class="brand" href="#top" aria-label="BinBuddy Laos"><img src="../shared/logo-full.svg" alt="BinBuddy Laos" width="128" height="60"></a>
+ <button class="burger" data-nav-toggle aria-controls="nav" aria-expanded="false"><span class="sr">Open menu</span><i></i><i></i><i></i></button>
+ <nav id="nav" aria-label="Primary"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a class="cta" href="#contact">Get service</a></nav>
+</div></header>
+<main id="top">
+<div class="route" id="route">
+ <svg id="map" aria-hidden="true" preserveAspectRatio="none"></svg>
+ <section class="stop first"><span class="num" aria-hidden="true">00</span><div class="c">
+  <p class="tag"><i></i>Vientiane Capital · Route start</p>
+  <h1>Every street is a stop on our route.</h1>
+  <p class="lead">Almost 20 years of scheduled and on-call waste collection, planned like a route and run like clockwork.</p>
+  <div class="btns"><a class="btn" href="#contact">Get service</a><a class="tl" href="#services">Follow the route</a></div>
+ </div></section>
+ <section class="stop right" id="services"><span class="num" aria-hidden="true">01</span><div class="c">
+  <p class="tag"><i></i>Stop 1 · Services</p>
+  <h2>Four ways we serve the city</h2>
+  <div class="chips">
+   <div class="panel"><span class="no">1</span><h3>Households</h3><p>Regular pickup from your gate.</p><small>Days: to be confirmed</small></div>
+   <div class="panel"><span class="no">2</span><h3>Businesses</h3><p>A steady round fitted to your hours.</p><small>Terms: to be confirmed</small></div>
+   <div class="panel"><span class="no">3</span><h3>Bulky items</h3><p>On-call pickup for what will not fit a bin.</p><small>Booking: to be confirmed</small></div>
+   <div class="panel"><span class="no">4</span><h3>Recycling support</h3><p>Guidance on sorting and drop-off.</p><small>Drop-off points: to be confirmed</small></div>
+  </div>
+ </div></section>
+ <section class="stop" id="about"><span class="num" aria-hidden="true">02</span><div class="c">
+  <p class="tag"><i></i>Stop 2 · The company</p>
+  <h2>Almost 20 years of knowing the way</h2>
+  <p class="lead">We collect scheduled and on-call waste for households, businesses and organisations across Vientiane Capital. Experience on the same roads is what makes a round dependable.</p>
+  <div class="vals"><div><h3>Local</h3><p>Focused on the capital's homes, shops and organisations.</p></div><div><h3>Dependable</h3><p>Clear pickup schedules.</p></div><div><h3>Reachable</h3><p>A team for questions and changes.</p></div><div><h3>Careful</h3><p>Waste handled with respect for people and the environment.</p></div></div>
+ </div></section>
+ <section class="stop right" id="contact"><span class="num" aria-hidden="true">03</span><div class="c contact">
+  <p class="tag"><i></i>Final stop · Your door</p>
+  <h2>Arrange a collection</h2>
+  <div class="panel"><h3>Contact</h3><dl><dt>Phone</dt><dd>To be confirmed</dd><dt>Email</dt><dd>To be confirmed</dd><dt>Office</dt><dd>To be confirmed</dd></dl><a class="btn" href="#top">Get service</a></div>
+ </div></section>
+</div>
+</main>
+<footer><div class="g"><img src="../shared/logo-full-dark.svg" alt="BinBuddy Laos" width="162" height="76"><p>Waste collection for Vientiane Capital.</p></div>
+<p class="small">Design draft 8 of 10, new. Theme concept; the map is an abstract diagram, not a real route or coverage area. No photographs.</p></footer>
+<script src="../shared/common.js"></script>
+<script>
+(function(){
+ var NS='http://www.w3.org/2000/svg',map=document.getElementById('map'),route=document.getElementById('route');
+ var still=/[?&]still/.test(location.search);if(still)document.documentElement.classList.add('still'),reduce=window.BB&&BB.reduceMotion();
+ function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);map.appendChild(e);return e}
+ var W,H,path,truck,len,stops=[],dots=[];
+ function build(){
+  while(map.firstChild)map.removeChild(map.firstChild);
+  W=route.clientWidth;H=route.clientHeight;map.setAttribute('viewBox','0 0 '+W+' '+H);
+  // river: soft curved band
+  el('path',{d:'M'+(W*.62)+' 0 C'+(W*.9)+' '+(H*.2)+' '+(W*.35)+' '+(H*.45)+' '+(W*.7)+' '+(H*.7)+' S'+(W*.5)+' '+(H*.95)+' '+(W*.6)+' '+H,fill:'none',stroke:'#BFDCEC',
+   'stroke-width':Math.max(90,W*.11),'stroke-linecap':'round',opacity:.9});
+  // street grid
+  var g=el('g',{stroke:'#D4DCD4','stroke-width':1.5,opacity:.8});
+  for(var x=40;x<W;x+=Math.max(90,W/14)){var l=document.createElementNS(NS,'line');l.setAttribute('x1',x);l.setAttribute('x2',x+30);l.setAttribute('y1',0);l.setAttribute('y2',H);g.appendChild(l)}
+  for(var y=60;y<H;y+=Math.max(110,H/22)){var l2=document.createElementNS(NS,'line');l2.setAttribute('x1',0);l2.setAttribute('x2',W);l2.setAttribute('y1',y);l2.setAttribute('y2',y+22);g.appendChild(l2)}
+  map.appendChild(g);
+  // route: through four stop points
+  var secs=[].slice.call(route.querySelectorAll('.stop')),pts=[];
+  secs.forEach(function(s,i){var r=s.getBoundingClientRect(),top=r.top+scrollY-route.getBoundingClientRect().top-scrollY;var right=s.classList.contains('right');
+   pts.push([right?W*.2:W*.78,s.offsetTop+s.offsetHeight*.5])});
+  var d='M'+(W*.78)+' '+(pts[0][1]-120);
+  var prev=[W*.78,pts[0][1]-120];
+  pts.forEach(function(p){var my=(prev[1]+p[1])/2;d+=' C'+prev[0]+' '+my+' '+p[0]+' '+my+' '+p[0]+' '+p[1];prev=p});
+  d+=' C'+prev[0]+' '+(prev[1]+120)+' '+(W*.5)+' '+(H-120)+' '+(W*.5)+' '+(H-60);
+  el('path',{d:d,fill:'none',stroke:'#1E3660','stroke-opacity':.14,'stroke-width':14,'stroke-linecap':'round','stroke-dasharray':'2 18'});
+  path=el('path',{d:d,fill:'none',stroke:'#1E3660','stroke-width':9,'stroke-linecap':'round'});
+  len=path.getTotalLength();path.style.strokeDasharray=len;path.style.strokeDashoffset=len;
+  dots=[];pts.forEach(function(p){var c=el('circle',{cx:p[0],cy:p[1],r:14,fill:'#fff',stroke:'#EDA621','stroke-width':5});dots.push(c)});
+  truck=el('g',{});
+  truck.innerHTML='<circle r="26" fill="#fff" stroke="#1E3660" stroke-width="4"/><g transform="translate(-16 -18) scale(.04)"><path fill="#3C9648" d="M405 385 C470 470 500 600 495 700 C490 800 450 880 405 905 C360 880 320 800 315 700 C310 600 340 470 405 385Z"/><path fill="#1E3660" d="M82 555 C200 570 280 640 320 740 L385 905 C230 870 100 720 82 555Z"/><path fill="#1E3660" d="M728 555 C610 570 530 640 490 740 L425 905 C580 870 710 720 728 555Z"/></g>';
+  update()}
+ function update(){var rect=route.getBoundingClientRect(),vh=innerHeight,p;
+  if(still)p=.62;else{p=(vh*.55-rect.top)/(rect.height-vh*.3);}
+  p=Math.max(0,Math.min(1,p));path.style.strokeDashoffset=len*(1-p);
+  var pt=path.getPointAtLength(len*p),p2=path.getPointAtLength(Math.min(len,len*p+2));truck.setAttribute('transform','translate('+pt.x+' '+pt.y+')');
+  dots.forEach(function(c,i){var L=0;try{c._l=c._l||0}catch(e){}
+   var near=Math.hypot(pt.x-c.getAttribute('cx'),pt.y-c.getAttribute('cy'))<200||pt.y>c.getAttribute('cy');c.setAttribute('fill',pt.y>c.getAttribute('cy')?'#EDA621':'#fff')})}
+ var t=false;addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(function(){t=false;update()})}},{passive:true});
+ addEventListener('resize',build);
+ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(build);
+ build();
+})();
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+/* All fonts are SIL OFL, shipped locally (see shared/fonts/OFL-*.txt). */
+@font-face{font-family:"Nunito Sans";src:url(fonts/NunitoSans.ttf) format("truetype");font-weight:200 1000;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Noto Sans Lao Looped";src:url(fonts/NotoSansLaoLooped.ttf) format("truetype");font-weight:100 900;font-stretch:62.5% 100%;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/BricolageGrotesque.ttf) format("truetype");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/Fraunces.ttf) format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Gabarito";src:url(fonts/Gabarito.ttf) format("truetype");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Big Shoulders Display";src:url(fonts/BigShouldersDisplay.ttf) format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Jost";src:url(fonts/Jost.ttf) format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Young Serif";src:url(fonts/YoungSerif.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/Archivo.ttf) format("truetype");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Sora";src:url(fonts/Sora.ttf) format("truetype");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/CormorantGaramond.ttf) format("truetype");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/CormorantGaramond-Italic.ttf) format("truetype");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Serif Display";src:url(fonts/DMSerifDisplay.ttf) format("truetype");font-weight:400;font-display:swap}

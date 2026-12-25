@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BinBuddy Laos | Draft 3: Four Bins</title>
+<link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+:root{--navy:#1E3660;--deep:#132545;--navy2:#2A4B80;--leaf:#3C9648;--mint:#78CC7E;--gold:#EDA621;--white:#fff;--ink:#132545;
+--d:"Big Shoulders Display","Noto Sans Lao Looped",Impact,sans-serif;--b:"Nunito Sans","Noto Sans Lao Looped",system-ui,sans-serif;--pad:clamp(18px,4.5vw,64px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:#fff;font:400 1.0625rem/1.6 var(--b);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--d);margin:0;font-weight:800;line-height:.9;letter-spacing:.005em}
+p{margin:0}
+.wrap{width:min(100%,1320px);margin-inline:auto;padding-inline:var(--pad)}
+/* hazard stripe */
+.haz{height:10px;background:repeating-linear-gradient(-45deg,var(--gold) 0 10px,var(--deep) 10px 20px)}
+header{background:var(--deep);position:relative;z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:92px}
+.brand img{height:68px;width:auto}
+nav{display:flex;gap:6px;align-items:center}
+nav a{font:700 1.7rem/1 var(--d);text-decoration:none;padding:10px 16px;border-bottom:4px solid transparent}
+nav a:hover{border-color:var(--gold)}
+nav a.cta{background:var(--gold);color:var(--ink);margin-left:12px;padding:12px 22px;border:0;transform:skewX(-8deg)}
+nav a.cta:hover{background:#fff}
+.burger{display:none;background:var(--gold);color:var(--ink);border:0;width:52px;height:52px;cursor:pointer}
+.burger i{display:block;width:24px;height:4px;background:currentColor;margin:5px auto}
+
+.hero{position:relative;padding:clamp(36px,5vw,72px) 0 0;background:var(--navy);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px 40px;align-items:end}
+.hero h1{font-size:clamp(5rem,13.5vw,12.5rem);color:#fff;text-transform:none;margin-left:-.04em}
+.hero h1 span{display:block}
+.hero h1 .g{color:var(--gold)}
+.hero .lead{font-size:1.3rem;max-width:25em;margin-top:26px;color:#E3EBF8}
+.lao{position:absolute;right:-1vw;top:-4vw;font:800 clamp(10rem,26vw,26rem)/1 "Noto Sans Lao Looped",sans-serif;color:rgba(255,255,255,.055);pointer-events:none;user-select:none;white-space:nowrap}
+.bins{position:relative}
+.binrow{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.4vw,18px);align-items:end}
+.bin{background:none;border:0;padding:0;cursor:pointer;color:#fff;font:inherit;text-align:center;position:relative}
+.bin svg{width:100%;height:auto;overflow:visible}
+.bin .lid{transform-box:view-box;transform-origin:6px 70px;transition:transform .42s cubic-bezier(.23,1,.32,1)}
+.bin:hover .lid,.bin:focus-visible .lid,.bin[aria-expanded=true] .lid,.bin.demo .lid{transform:rotate(-104deg)}
+.bin .pop{position:absolute;left:50%;top:6%;transform:translate(-50%,0) scale(.4);opacity:0;transition:transform .35s .05s cubic-bezier(.23,1,.32,1),opacity .2s .05s;width:42%;pointer-events:none}
+.bin:hover .pop,.bin:focus-visible .pop,.bin[aria-expanded=true] .pop,.bin.demo .pop{transform:translate(-50%,-70%) scale(1);opacity:1}
+.bin .nm{display:block;font:800 clamp(1.15rem,2vw,1.9rem)/1 var(--d);margin-top:10px;padding:6px 0;border-top:5px solid var(--gold)}
+.bin[aria-expanded=true] .nm{background:var(--gold);color:var(--ink)}
+.readout{margin-top:26px;background:var(--deep);border-left:6px solid var(--gold);padding:22px 26px;min-height:156px}
+.readout h2{font-size:2.5rem;color:var(--gold)}
+.readout p{margin-top:8px;max-width:34em}
+.readout .tbc{display:inline-block;margin-top:12px;font-weight:800;font-size:.95rem;border:2px dashed var(--mint);color:var(--mint);padding:2px 12px}
+.btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-block;font:800 1.8rem/1 var(--d);text-decoration:none;padding:16px 30px;background:var(--gold);color:var(--ink);transform:skewX(-8deg);border:3px solid var(--gold)}
+.btn:hover{background:#fff;border-color:#fff}
+.btn{transition:background .16s,border-color .16s,transform .16s cubic-bezier(.23,1,.32,1)}.btn:active{transform:skewX(-8deg) scale(.97)}
+.btn.o{background:transparent;color:#fff;border-color:#fff}
+.btn.o:hover{background:#fff;color:var(--ink)}
+.road{height:34px;margin-top:0;background:#0E1B36;position:relative}
+.road::before{content:"";position:absolute;left:0;right:0;top:15px;height:5px;background:repeating-linear-gradient(90deg,#fff 0 60px,transparent 60px 120px);opacity:.85}
+
+.band{background:var(--gold);color:var(--ink)}.band .wrap{display:flex;justify-content:space-between;gap:20px;padding-block:16px;font:800 1.9rem/1 var(--d);flex-wrap:wrap}.band span{position:relative;padding-left:30px}.band span::before{content:"";position:absolute;left:0;top:50%;width:18px;height:22px;margin-top:-11px;background:var(--navy);clip-path:polygon(50% 0,100% 55%,50% 100%,0 55%)}
+/* ticker (unused) */
+.tick{background:var(--gold);color:var(--ink);overflow:hidden;border-block:5px solid var(--deep)}
+.tick .t{display:flex;width:max-content;animation:mq 38s linear infinite}
+.tick:hover .t,.tick:focus-within .t{animation-play-state:paused}
+.tick .it{display:flex;align-items:center;gap:26px;padding:12px 13px 12px 0;font:800 2.2rem/1 var(--d);white-space:nowrap}
+.tick .it svg{width:30px;height:30px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* board */
+.board{padding:clamp(56px,8vw,110px) 0;background:var(--deep)}
+.board .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.board h2{font-size:clamp(3.2rem,8vw,7rem)}
+.board .sm{max-width:26em;color:#D5E0F1}
+.tag{display:inline-block;background:var(--gold);color:var(--ink);font-weight:800;padding:2px 12px;margin-bottom:12px;font-size:.95rem}
+.tbl{margin-top:36px;width:100%;border-collapse:separate;border-spacing:0 6px;font-family:var(--d)}
+.tbl th{font-weight:700;font-size:1.3rem;text-align:center;color:#AFC0DC;padding:0 4px 4px;letter-spacing:.04em}
+.tbl th:first-child{text-align:left}
+.tbl td{background:#0B1630;text-align:center;font-size:clamp(1.2rem,2.6vw,2.2rem);height:70px;border-left:4px solid var(--deep);color:#4C5E84;font-weight:800}
+.tbl td:first-child{border-left:0;text-align:left;padding-left:20px;color:#fff;font-size:clamp(1.4rem,3vw,2.7rem);width:26%}
+.tbl td.on{background:var(--gold);color:var(--ink);animation:flip .6s both}
+.tbl td.on:nth-child(3){animation-delay:.1s}.tbl td.on:nth-child(4){animation-delay:.2s}.tbl td.on:nth-child(5){animation-delay:.3s}.tbl td.on:nth-child(6){animation-delay:.4s}.tbl td.on:nth-child(7){animation-delay:.5s}
+@keyframes flip{from{transform:rotateX(90deg)}to{transform:none}}
+.board .foot{margin-top:18px;color:#AFC0DC;font-size:.95rem}
+
+.about{background:var(--gold);color:var(--ink);padding:clamp(56px,8vw,110px) 0;position:relative;overflow:hidden}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center}
+.about h2{font-size:clamp(3.4rem,8.5vw,8rem)}
+.about p{font-size:1.3rem;font-weight:600;max-width:30em;margin-top:22px}
+.about .ic{width:min(100%,380px);margin-inline:auto;background:var(--navy);padding:44px;transform:rotate(-3deg);box-shadow:14px 14px 0 var(--deep)}
+.still *{transition:none!important;animation:none!important}
+.about .ic svg{width:100%}
+
+footer{background:var(--deep);padding:44px 0 34px}
+footer .wrap{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+footer img{height:96px;width:auto}
+footer .c{font:800 1.7rem/1.2 var(--d)}
+footer .small{grid-column:1/-1;border-top:2px solid rgba(255,255,255,.2);padding-top:16px;font-size:.9rem;color:#C5D2E8}
+@media (max-width:900px){
+  header .wrap{height:80px}.brand img{height:56px}
+  .burger{display:block}
+  nav{display:none;position:absolute;left:0;right:0;top:80px;background:var(--deep);flex-direction:column;align-items:stretch;padding:12px var(--pad) 20px;border-bottom:8px solid var(--gold)}
+  .nav-open nav{display:flex}
+  nav a.cta{margin:8px 0 0;text-align:center;transform:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(5rem,26vw,9rem)}
+  .about .wrap{grid-template-columns:1fr}
+  .tbl th{font-size:1rem}.tbl td{height:54px}
+  .bin .pop{display:none}
+}
+@media (prefers-reduced-motion:reduce){.tick .t{animation:none}.tbl td.on{animation:none}.bin .lid,.bin .pop{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="haz" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="BinBuddy Laos"><img src="../shared/logo-full-dark.svg" alt="BinBuddy Laos" width="145" height="68"></a>
+    <button class="burger" data-nav-toggle aria-controls="nav" aria-expanded="false"><span class="sr">Open menu</span><i></i><i></i><i></i></button>
+    <nav id="nav" aria-label="Primary"><a href="#bins">Services</a><a href="#days">Bin days</a><a href="#about">About</a><a class="cta" href="#contact">Get service</a></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="bins">
+  <div class="lao" aria-hidden="true">ບິນບັດດີ້</div>
+  <div class="wrap">
+    <div style="position:relative">
+      <h1><span>Bin day,</span><span class="g">sorted.</span></h1>
+      <p class="lead">Almost 20 years of scheduled and on-call collection for households, businesses and organisations in Vientiane Capital. Pick a bin to see what we take.</p>
+      <div class="btns"><a class="btn" href="#contact">Get service</a><a class="btn o" href="#days">See sample bin days</a></div>
+    </div>
+    <div class="bins">
+      <div class="binrow" role="group" aria-label="Services">
+        <button class="bin" type="button" aria-expanded="false" data-i="0">
+          <svg viewBox="0 0 100 156" aria-hidden="true"><defs><linearGradient id="bg0" x1="0" x2="1"><stop offset="0" stop-color="#4DAF59"/><stop offset=".45" stop-color="#3C9648"/><stop offset="1" stop-color="#2E7B38"/></linearGradient></defs>
+          <path d="M16 140 H84 M20 146" stroke="none"/>
+          <g class="lid"><path d="M4 66 Q4 58 12 58 H88 Q96 58 96 66 V76 H4Z" fill="#2E7B38"/><rect x="2" y="72" width="96" height="9" rx="4" fill="#3C9648"/><rect x="38" y="52" width="24" height="8" rx="4" fill="#2E7B38"/></g>
+          <path d="M9 80 H91 L84 140 Q83 146 77 146 H23 Q17 146 16 140Z" fill="url(#bg0)"/>
+          <g stroke="#000" stroke-opacity=".12" stroke-width="2"><path d="M13 92 H87"/><path d="M14 126 H86"/></g>
+          <rect x="28" y="88" width="44" height="34" rx="6" fill="#000" opacity=".12"/><path d="M33 112 V98 L50 85 L67 98 V112Z" fill="#fff"/><rect x="45" y="100" width="10" height="12" fill="#3C9648"/>
+          <rect x="12" y="144" width="76" height="4" rx="2" fill="#0B1630"/>
+          <g fill="#0B1630"><circle cx="24" cy="148" r="7"/><circle cx="76" cy="148" r="7"/></g><g fill="#AEB8CC"><circle cx="24" cy="148" r="3"/><circle cx="76" cy="148" r="3"/></g></svg>
+          <svg class="pop" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L36 18 V36 H4 V18Z" fill="#fff" stroke="#EDA621" stroke-width="3" stroke-linejoin="round"/></svg>
+          <span class="nm">Household</span></button>
+        <button class="bin" type="button" aria-expanded="false" data-i="1">
+          <svg viewBox="0 0 100 156" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" x2="1"><stop offset="0" stop-color="#3A5E9A"/><stop offset=".45" stop-color="#2A4B80"/><stop offset="1" stop-color="#1A2F58"/></linearGradient></defs>
+          <path d="M16 140 H84 M20 146" stroke="none"/>
+          <g class="lid"><path d="M4 66 Q4 58 12 58 H88 Q96 58 96 66 V76 H4Z" fill="#1A2F58"/><rect x="2" y="72" width="96" height="9" rx="4" fill="#2A4B80"/><rect x="38" y="52" width="24" height="8" rx="4" fill="#1A2F58"/></g>
+          <path d="M9 80 H91 L84 140 Q83 146 77 146 H23 Q17 146 16 140Z" fill="url(#bg1)"/>
+          <g stroke="#000" stroke-opacity=".12" stroke-width="2"><path d="M13 92 H87"/><path d="M14 126 H86"/></g>
+          <rect x="28" y="88" width="44" height="34" rx="6" fill="#000" opacity=".12"/><path d="M32 92 H68 L64 102 H36Z" fill="#EDA621"/><rect x="36" y="102" width="28" height="16" fill="#fff"/><rect x="46" y="108" width="8" height="10" fill="#2A4B80"/>
+          <rect x="12" y="144" width="76" height="4" rx="2" fill="#0B1630"/>
+          <g fill="#0B1630"><circle cx="24" cy="148" r="7"/><circle cx="76" cy="148" r="7"/></g><g fill="#AEB8CC"><circle cx="24" cy="148" r="3"/><circle cx="76" cy="148" r="3"/></g></svg>
+          <svg class="pop" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 16 L8 6 H32 L36 16Z" fill="#fff" stroke="#EDA621" stroke-width="3" stroke-linejoin="round"/></svg>
+          <span class="nm">Business</span></button>
+        <button class="bin" type="button" aria-expanded="false" data-i="2">
+          <svg viewBox="0 0 100 156" aria-hidden="true"><defs><linearGradient id="bg2" x1="0" x2="1"><stop offset="0" stop-color="#F6BC4A"/><stop offset=".45" stop-color="#EDA621"/><stop offset="1" stop-color="#B97C06"/></linearGradient></defs>
+          <path d="M16 140 H84 M20 146" stroke="none"/>
+          <g class="lid"><path d="M4 66 Q4 58 12 58 H88 Q96 58 96 66 V76 H4Z" fill="#B97C06"/><rect x="2" y="72" width="96" height="9" rx="4" fill="#EDA621"/><rect x="38" y="52" width="24" height="8" rx="4" fill="#B97C06"/></g>
+          <path d="M9 80 H91 L84 140 Q83 146 77 146 H23 Q17 146 16 140Z" fill="url(#bg2)"/>
+          <g stroke="#000" stroke-opacity=".12" stroke-width="2"><path d="M13 92 H87"/><path d="M14 126 H86"/></g>
+          <rect x="28" y="88" width="44" height="34" rx="6" fill="#000" opacity=".12"/><rect x="30" y="100" width="40" height="14" rx="6" fill="#fff"/><rect x="26" y="92" width="11" height="24" rx="5" fill="#fff"/><rect x="63" y="92" width="11" height="24" rx="5" fill="#fff"/>
+          <rect x="12" y="144" width="76" height="4" rx="2" fill="#0B1630"/>
+          <g fill="#0B1630"><circle cx="24" cy="148" r="7"/><circle cx="76" cy="148" r="7"/></g><g fill="#AEB8CC"><circle cx="24" cy="148" r="3"/><circle cx="76" cy="148" r="3"/></g></svg>
+          <svg class="pop" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 14 H37 V28 H3Z" fill="#fff" stroke="#EDA621" stroke-width="3" stroke-linejoin="round"/></svg>
+          <span class="nm">Bulky items</span></button>
+        <button class="bin" type="button" aria-expanded="false" data-i="3">
+          <svg viewBox="0 0 100 156" aria-hidden="true"><defs><linearGradient id="bg3" x1="0" x2="1"><stop offset="0" stop-color="#78CC7E"/><stop offset=".45" stop-color="#5DBB66"/><stop offset="1" stop-color="#3C9648"/></linearGradient></defs>
+          <path d="M16 140 H84 M20 146" stroke="none"/>
+          <g class="lid"><path d="M4 66 Q4 58 12 58 H88 Q96 58 96 66 V76 H4Z" fill="#3C9648"/><rect x="2" y="72" width="96" height="9" rx="4" fill="#5DBB66"/><rect x="38" y="52" width="24" height="8" rx="4" fill="#3C9648"/></g>
+          <path d="M9 80 H91 L84 140 Q83 146 77 146 H23 Q17 146 16 140Z" fill="url(#bg3)"/>
+          <g stroke="#000" stroke-opacity=".12" stroke-width="2"><path d="M13 92 H87"/><path d="M14 126 H86"/></g>
+          <rect x="28" y="88" width="44" height="34" rx="6" fill="#000" opacity=".12"/><path d="M50 88 L62 108 H38Z" fill="#1E3660"/><circle cx="50" cy="101" r="15" fill="none" stroke="#1E3660" stroke-width="5" stroke-dasharray="19 10"/>
+          <rect x="12" y="144" width="76" height="4" rx="2" fill="#0B1630"/>
+          <g fill="#0B1630"><circle cx="24" cy="148" r="7"/><circle cx="76" cy="148" r="7"/></g><g fill="#AEB8CC"><circle cx="24" cy="148" r="3"/><circle cx="76" cy="148" r="3"/></g></svg>
+          <svg class="pop" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6 A14 14 0 1 1 19.9 6Z" fill="#fff" stroke="#EDA621" stroke-width="3" stroke-linejoin="round"/></svg>
+          <span class="nm">Recycling</span></button>
+        </div>
+      <div class="readout" role="status" aria-live="polite"><h2 id="rt">Four bins, four ways in</h2><p id="rp">Tap or hover a bin. The lid lifts and we tell you what that service covers.</p><span class="tbc" id="rc">Details to be confirmed</span></div>
+    </div>
+  </div>
+  <div class="road" aria-hidden="true" style="margin-top:44px"></div>
+</section>
+
+<div class="band"><div class="wrap"><span>Households</span><span>Businesses</span><span>Organisations</span><span>Vientiane Capital</span></div></div>
+
+<section class="board" id="days">
+  <div class="wrap">
+    <div class="hd"><div><span class="tag">Sample data</span><h2>Bin days</h2></div><p class="sm">How the days will look for each district. The districts and days below are placeholders until real coverage and schedules are confirmed.</p></div>
+    <table class="tbl"><caption class="sr">Sample collection days by district</caption><thead><tr><th scope="col">District</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th></tr></thead><tbody id="tb"></tbody></table>
+    <p class="foot">Morning rounds are shown as about 7:00 to 10:00 and afternoon rounds as about 13:00 to 16:00, as samples only.</p>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div><h2>Run like<br>an operation</h2><p>Almost 20 years of scheduled and on-call collection for the households, businesses and organisations of Vientiane Capital. The routes change as the city grows; the standard does not.</p></div>
+    <div class="ic" aria-hidden="true"><img src="../shared/logo-lotus-dark.svg" alt="" width="380" height="370"></div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="haz" aria-hidden="true" style="margin-bottom:36px"></div>
+  <div class="wrap">
+    <img src="../shared/logo-full-dark.svg" alt="BinBuddy Laos" width="205" height="96">
+    <div class="c">Phone: to be confirmed<br>Email: to be confirmed</div>
+    <p class="small">Design draft 3 of 10, improved. Theme concept; illustration only, no photographs. Schedules shown are samples.</p>
+  </div>
+</footer>
+
+<script src="../shared/common.js"></script>
+<script>
+(function(){
+  var info=[["Household", "Regular pickup from your gate, for homes and tenants.", "Collection days and bin size: to be confirmed"], ["Business", "A steady round for shops, offices and restaurants, fitted to your hours.", "Frequency and terms: to be confirmed"], ["Bulky items", "On-call pickup for what will not fit a bin: furniture, offcuts, mattresses.", "Booking and accepted items: to be confirmed"], ["Recycling", "Help with sorting what can be recycled and where to take it.", "Materials and drop-off points: to be confirmed"]];
+  var bins=[].slice.call(document.querySelectorAll('.bin')), rt=document.getElementById('rt'), rp=document.getElementById('rp'), rc=document.getElementById('rc');
+  function pick(i){bins.forEach(function(b,k){b.setAttribute('aria-expanded',k===i?'true':'false')});rt.textContent=info[i][0];rp.textContent=info[i][1];rc.textContent=info[i][2];}
+  bins.forEach(function(b,i){b.addEventListener('click',function(){pick(i)});b.addEventListener('mouseenter',function(){pick(i)});});
+  // one orchestrated moment: lids lift in turn on load, then settle
+  if(/[?&]still/.test(location.search))document.documentElement.classList.add('still');
+  var calm=window.BB&&BB.reduceMotion();
+  if(!calm&&!/[?&]still/.test(location.search)){bins.forEach(function(b,i){setTimeout(function(){b.classList.add('demo');setTimeout(function(){b.classList.remove('demo')},700)},900+i*450)});}
+  if(/[?&]open=(\d)/.test(location.search)){pick(+RegExp.$1)}
+  // board
+  var S=BB.sample,tb=document.getElementById('tb');
+  tb.innerHTML=S.districts.map(function(d){var p=S.patterns[d.p];var r='<tr><td>'+d.name+'</td>';for(var k=0;k<6;k++){r+='<td'+(p.days.indexOf(k)>-1?' class="on"><span class="sr">Collection day</span>'+(d.p==='c'?'PM':'AM')+'</td>':'><span class="sr">No collection</span>-</td>')}return r+'</tr>'}).join('');
+})();
+</script>
+</body>
+</html>

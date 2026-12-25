@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BinBuddy Laos | Draft 6: Woven</title>
+<link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+:root{--navy:#1E3660;--deep:#152A4D;--leaf:#3C9648;--leafd:#2E7B38;--mint:#78CC7E;--gold:#EDA621;--cream:#F7F1E3;--ink:#16253F;--soft:#51607A;--h:"Young Serif",Georgia,"Noto Sans Lao Looped",serif;--b:"Nunito Sans","Noto Sans Lao Looped",system-ui,sans-serif;--pad:clamp(20px,5vw,80px);--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.0625rem/1.7 var(--b);color:var(--ink);background:var(--cream);overflow-x:hidden}
+img,svg{display:block;max-width:100%}a{color:inherit}p{margin:0}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--h);font-weight:400;margin:0;line-height:1.1;letter-spacing:-.01em}
+.wrap{width:min(100%,1240px);margin-inline:auto;padding-inline:var(--pad)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:96px}
+.brand img{height:64px;width:auto}
+nav{display:flex;gap:32px;align-items:center}
+nav a{text-decoration:none;font-weight:700;padding:6px 0;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 3px no-repeat;transition:background-size .3s var(--ease)}
+nav a:hover{background-size:100% 3px}
+nav a.cta{background:var(--navy);color:#fff;padding:12px 24px;border-radius:2px}nav a.cta:hover{background:var(--leafd)}
+.burger{display:none;width:48px;height:48px;border:1.5px solid var(--navy);border-radius:2px;background:none;color:var(--navy);cursor:pointer}
+.burger i{display:block;width:20px;height:2px;background:currentColor;margin:5px auto}
+/* weaving bands */
+.band{height:44px;background:var(--navy);position:relative;overflow:hidden}
+.band svg{position:absolute;left:0;top:0;height:100%;width:200%;animation:drift 70s linear infinite}
+@keyframes drift{to{transform:translateX(-50%)}}
+.hero{padding:clamp(40px,6vw,90px) 0 clamp(60px,7vw,110px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:60px;align-items:center}
+.eyebrow{font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.82rem;color:var(--leafd);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:44px;height:3px;background:var(--gold)}
+.hero h1{font-size:clamp(2.7rem,5.4vw,4.9rem);color:var(--navy);margin-top:22px}
+.hero .lead{font-size:1.22rem;color:var(--soft);margin-top:24px;max-width:29em}
+.btns{display:flex;gap:26px;align-items:center;margin-top:36px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font:700 1rem var(--b);padding:16px 32px;background:var(--navy);color:#fff;border-radius:2px;transition:background .16s,transform .16s var(--ease)}
+.btn:hover{background:var(--leafd)}.btn:active{transform:scale(.97)}
+.tl{font-weight:800;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:6px}
+.loom{position:relative;aspect-ratio:1;width:min(100%,560px);margin-inline:auto}
+.loom svg{width:100%;height:100%;overflow:visible}
+.loom .t{fill:var(--c);transform-box:fill-box;transform-origin:center;animation:weave 1.2s var(--ease) both;animation-delay:calc(var(--r)*.07s + var(--k)*.03s)}
+@keyframes weave{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+.loom .ring{fill:none;stroke:var(--navy);stroke-width:2;stroke-dasharray:1800;stroke-dashoffset:1800;animation:draw 3s .3s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* services as woven panels */
+.svc{padding:clamp(60px,8vw,120px) 0;background:#fff}
+.svc h2,.story h2{font-size:clamp(2rem,3.8vw,3.2rem);color:var(--navy);max-width:14em}
+.svc .sub{color:var(--soft);margin-top:14px;max-width:34em;font-size:1.12rem}
+.pan{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:50px;border:2px solid var(--navy)}
+.pan article{position:relative;padding:230px 26px 30px;border-right:2px solid var(--navy);overflow:hidden;transition:background .35s}
+.pan article:last-child{border:0}
+.pan article:hover{background:var(--cream)}
+.pan svg.pat{position:absolute;left:0;top:0;width:100%;height:190px;transition:transform .8s var(--ease)}
+.pan article:hover svg.pat{transform:scale(1.12)}
+.pan h3{font-size:1.5rem;color:var(--navy)}
+.pan p{margin-top:8px;color:var(--soft);font-size:1rem}
+.pan small{display:block;margin-top:14px;font-weight:700;font-size:.85rem;color:var(--leafd)}
+.story{background:var(--deep);color:#fff;padding:clamp(60px,8vw,120px) 0;position:relative;overflow:hidden}
+.story h2{color:#fff}
+.story .g{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.story .lede{font-size:1.22rem;color:#D3DEF0;margin-top:22px;max-width:34em}
+.story .vals{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:22px 30px}
+.story .vals div{border-top:3px solid var(--gold);padding-top:12px}
+.story .vals h3{font-size:1.2rem;color:#fff}.story .vals p{color:#C3D1E8;font-size:.98rem;margin-top:4px}
+.card{background:var(--cream);color:var(--ink);padding:34px 36px;border-top:10px solid var(--gold)}
+.card h3{font-size:1.7rem;color:var(--navy)}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:20px 0 26px}.card dt{font-weight:800;color:var(--leafd)}.card dd{margin:0;color:var(--soft)}
+footer{background:#0F1F3A;color:#C9D6EA;padding:40px 0 24px}
+footer .g{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+footer img{height:80px;width:auto}
+footer .small{font-size:.85rem;color:#9FB0CC;margin-top:24px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+@media (max-width:900px){
+ header .wrap{height:84px}.brand img{height:54px}.burger{display:block}
+ nav{display:none;position:absolute;right:var(--pad);top:80px;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:10px;min-width:220px;box-shadow:0 14px 40px rgba(19,37,69,.2);z-index:30}
+ .nav-open nav{display:flex}header{position:relative}nav a{padding:13px 16px}
+ .hero .wrap,.story .g{grid-template-columns:1fr;gap:40px}
+ .pan{grid-template-columns:1fr 1fr}.pan article:nth-child(2){border-right:0}.pan article:nth-child(-n+2){border-bottom:2px solid var(--navy)}
+}
+@media (max-width:520px){.pan{grid-template-columns:1fr}.pan article{border-right:0;border-bottom:2px solid var(--navy)}.pan article:last-child{border:0}.story .vals{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.band svg,.loom .t,.loom .ring{animation:none!important}.loom .ring{stroke-dashoffset:0}html{scroll-behavior:auto}}
+.still .band svg,.still .loom .t,.still .loom .ring{animation:none!important}.still .loom .ring{stroke-dashoffset:0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="brand" href="#top" aria-label="BinBuddy Laos"><img src="../shared/logo-full.svg" alt="BinBuddy Laos" width="136" height="64"></a>
+ <button class="burger" data-nav-toggle aria-controls="nav" aria-expanded="false"><span class="sr">Open menu</span><i></i><i></i><i></i></button>
+ <nav id="nav" aria-label="Primary"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a class="cta" href="#contact">Get service</a></nav>
+</div></header>
+<div class="band" aria-hidden="true"><svg id="b1" viewBox="0 0 1200 44" preserveAspectRatio="none"></svg></div>
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div>
+  <p class="eyebrow">Vientiane Capital</p>
+  <h1>Steady work, woven into the city.</h1>
+  <p class="lead">For almost 20 years BinBuddy Laos has collected waste across Vientiane Capital, one dependable round after another.</p>
+  <div class="btns"><a class="btn" href="#contact">Get service</a><a class="tl" href="#services">Our services</a></div>
+ </div>
+ <div class="loom"><svg id="loom" viewBox="0 0 560 560" role="img" aria-label="Abstract woven geometric pattern in navy, green and gold"></svg></div>
+</div></section>
+<div class="band" aria-hidden="true" style="background:var(--leafd)"><svg id="b2" viewBox="0 0 1200 44" preserveAspectRatio="none"></svg></div>
+
+<section class="svc" id="services"><div class="wrap">
+ <h2>Four services, each with its own pattern</h2>
+ <p class="sub">Schedules, bin sizes and terms are confirmed when you sign up.</p>
+ <div class="pan" id="pan"></div>
+</div></section>
+
+<section class="story" id="about"><div class="wrap g">
+ <div>
+  <h2>Almost 20 years of showing up, in every kind of weather</h2>
+  <p class="lede">We collect scheduled and on-call waste for households, businesses and organisations across Vientiane Capital. The work is repetitive by design: the same streets, the same days, done properly.</p>
+  <div class="vals">
+   <div><h3>Local</h3><p>Focused on the capital's homes, shops and organisations.</p></div>
+   <div><h3>Dependable</h3><p>Clear pickup schedules you can plan around.</p></div>
+   <div><h3>Reachable</h3><p>A team for questions and schedule changes.</p></div>
+   <div><h3>Careful</h3><p>Waste handled with respect for people and the environment.</p></div>
+  </div>
+ </div>
+ <div class="card" id="contact"><h3>Arrange a collection</h3><dl><dt>Phone</dt><dd>To be confirmed</dd><dt>Email</dt><dd>To be confirmed</dd><dt>Office</dt><dd>To be confirmed</dd></dl><a class="btn" href="#top">Get service</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="g"><img src="../shared/logo-full-dark.svg" alt="BinBuddy Laos" width="171" height="80"><p>Waste collection for Vientiane Capital.</p></div>
+<p class="small">Design draft 6 of 10, new. Theme concept; abstract geometric patterns only, no photographs.</p></div></footer>
+<script src="../shared/common.js"></script>
+<script>
+(function(){
+ var NS='http://www.w3.org/2000/svg',C=['#1E3660','#3C9648','#EDA621','#F7F1E3','#78CC7E'];
+ function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+ // border band: repeating diamond-in-diamond motif
+ function band(id,c1,c2,c3){var s=document.getElementById(id);var w=44,n=Math.ceil(2400/w);
+  for(var i=0;i<n;i++){var x=i*w+22;el('path',{d:'M'+x+' 2 L'+(x+20)+' 22 L'+x+' 42 L'+(x-20)+' 22Z',fill:c1},s);el('path',{d:'M'+x+' 12 L'+(x+10)+' 22 L'+x+' 32 L'+(x-10)+' 22Z',fill:c2},s);el('rect',{x:x-2,y:20,width:4,height:4,fill:c3},s)}
+  s.setAttribute('viewBox','0 0 '+(n*w)+' 44');s.style.width='200%';s.removeAttribute('preserveAspectRatio')}
+ band('b1','#2D4F86','#EDA621','#1E3660');band('b2','#3C9648','#F7F1E3','#EDA621');
+ // hero loom: stepped diamond lattice built from small cells
+ var L=document.getElementById('loom'),N=14,cs=40;
+ var map=function(i,j){var d=Math.abs(i-6.5)+Math.abs(j-6.5);return d};
+ for(var r=0;r<N;r++)for(var k=0;k<N;k++){var d=map(r,k),col;
+  if(d>9)continue;
+  if(d<2)col=C[2];else if(d<3)col=C[3];else if(d<5)col=C[1];else if(d<6)col=C[3];else if(d<8)col=C[0];else col=C[4];
+  var g=el('rect',{x:k*cs+0,y:r*cs,width:cs-3,height:cs-3,class:'t'},L);g.style.setProperty('--c',col);g.style.setProperty('--r',Math.round(d));g.style.setProperty('--k',k)}
+ el('rect',{x:-12,y:-12,width:N*cs+21,height:N*cs+21,class:'ring'},L);
+ // service panels
+ var S=[['Households','Regular pickup from your gate.','Days: to be confirmed',0],['Businesses','A steady round fitted to your hours.','Terms: to be confirmed',1],['Bulky items','On-call pickup for what will not fit a bin.','Booking: to be confirmed',2],['Recycling support','Guidance on sorting and drop-off.','Drop-off points: to be confirmed',3]];
+ var P=document.getElementById('pan');
+ S.forEach(function(s){var a=document.createElement('article');var h='<svg class="pat" viewBox="0 0 280 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="280" height="190" fill="'+['#1E3660','#3C9648','#EDA621','#2D4F86'][s[3]]+'"/>';
+  var fg=['#EDA621','#F7F1E3','#1E3660','#78CC7E'][s[3]],fg2=['#78CC7E','#1E3660','#F7F1E3','#EDA621'][s[3]];
+  for(var y=0;y<5;y++)for(var x=0;x<8;x++){var cx=x*40+20+(y%2?20:0),cy=y*40+10;
+   if(s[3]==0)h+='<path d="M'+cx+' '+(cy-16)+' L'+(cx+16)+' '+cy+' L'+cx+' '+(cy+16)+' L'+(cx-16)+' '+cy+'Z" fill="none" stroke="'+fg+'" stroke-width="3"/>';
+   if(s[3]==1)h+='<rect x="'+(cx-12)+'" y="'+(cy-12)+'" width="24" height="24" fill="'+((x+y)%2?fg:fg2)+'"/>';
+   if(s[3]==2)h+='<path d="M'+(cx-18)+' '+(cy+10)+' L'+cx+' '+(cy-10)+' L'+(cx+18)+' '+(cy+10)+'" fill="none" stroke="'+(y%2?fg:fg2)+'" stroke-width="5"/>';
+   if(s[3]==3)h+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(y%2?9:14)+'" fill="none" stroke="'+(y%2?fg2:fg)+'" stroke-width="4"/>'}
+  h+='</svg><h3>'+s[0]+'</h3><p>'+s[1]+'</p><small>'+s[2]+'</small>';a.innerHTML=h;P.appendChild(a)});
+ if(/[?&]still/.test(location.search))document.documentElement.classList.add('still');
+})();
+</script>
+</body></html>

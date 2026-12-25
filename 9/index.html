@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BinBuddy Laos | Draft 9: Dusk</title>
+<link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+:root{--bg:#0B1426;--navy:#1E3660;--gold:#EDA621;--gold2:#F6C766;--mint:#78CC7E;--text:#E7ECF5;--soft:#AEBBD2;--h:"Cormorant Garamond",Georgia,"Noto Sans Lao Looped",serif;--b:"Nunito Sans","Noto Sans Lao Looped",system-ui,sans-serif;--pad:clamp(22px,5vw,88px);--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.06rem/1.75 var(--b);overflow-x:hidden}
+img,svg{display:block;max-width:100%}a{color:inherit}p{margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--h);margin:0;font-weight:500;line-height:1}
+em{font-style:italic;color:var(--gold2)}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(237,166,33,.2),rgba(237,166,33,0) 65%);pointer-events:none;z-index:1;will-change:transform;transition:opacity .4s}
+header{position:fixed;left:0;right:0;top:0;z-index:50;transition:background .4s}
+header.solid{background:rgba(11,20,38,.85);backdrop-filter:blur(10px)}
+header .in{display:flex;align-items:center;justify-content:space-between;height:96px;padding:0 var(--pad)}
+.brand img{height:66px;width:auto}
+nav{display:flex;gap:36px;align-items:center}
+nav a{text-decoration:none;font-weight:600;letter-spacing:.02em;padding:6px 0;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease)}
+nav a:hover{background-size:100% 1px}
+nav a.cta{border:1px solid var(--gold);color:var(--gold2);padding:11px 26px;border-radius:999px;background:none}nav a.cta:hover{background:var(--gold);color:var(--bg)}
+.burger{display:none;width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;background:none;color:var(--gold2);cursor:pointer}
+.burger i{display:block;width:20px;height:2px;background:currentColor;margin:5px auto}
+.hero{position:relative;min-height:100vh;min-height:max(100vh,680px);display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:push 26s ease-out both;transform-origin:50% 70%}
+@keyframes push{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,rgba(11,20,38,.78) 30%,rgba(11,20,38,.25) 60%,rgba(11,20,38,.55) 100%)}
+.hero .c{position:relative;z-index:2;padding:0 var(--pad) clamp(50px,9vh,100px);width:100%}
+.hero h1{font-size:clamp(3.4rem,9vw,9.4rem);font-weight:400;letter-spacing:-.025em;max-width:9.5em}
+.hero h1 .l{display:block;overflow:hidden;padding:.06em 0 .24em;margin-bottom:-.18em}.hero h1 .l span{display:block;animation:up 1.6s var(--ease) both}.hero h1 .l:nth-child(2) span{animation-delay:.15s}
+@keyframes up{from{transform:translateY(130%)}to{transform:none}}
+.hero .r{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:30px;flex-wrap:wrap}
+.hero p{max-width:30em;font-size:1.22rem;color:#D6DFEE}
+.btn{display:inline-block;text-decoration:none;font:700 1rem var(--b);padding:17px 36px;border-radius:999px;background:var(--gold);color:#101B33;transition:background .2s,transform .16s var(--ease)}
+.btn:hover{background:var(--gold2)}.btn:active{transform:scale(.97)}
+.sec{position:relative;z-index:2;padding:clamp(80px,11vw,170px) var(--pad)}
+.eye{font:700 .78rem var(--b);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;display:flex;align-items:center;gap:16px}
+.eye::before{content:"";width:50px;height:1px;background:var(--gold)}
+.sec h2{font-size:clamp(2.8rem,6.6vw,6.4rem);font-weight:400;letter-spacing:-.02em;max-width:11em}
+.list{margin-top:70px;border-top:1px solid rgba(255,255,255,.18);position:relative}
+.it{display:grid;grid-template-columns:90px 1fr 1fr;gap:30px;align-items:baseline;padding:38px 0;border-bottom:1px solid rgba(255,255,255,.18);position:relative;transition:padding .6s var(--ease)}
+.it .n{font:400 1.2rem var(--h);color:var(--gold);font-style:italic}
+.it h3{font-size:clamp(2.2rem,5vw,4.6rem);font-weight:400;transition:color .4s,transform .6s var(--ease)}
+.it p{color:var(--soft)}.it small{display:block;color:var(--gold2);font-weight:700;margin-top:4px;font-size:.84rem}
+.it:hover{padding-left:24px}.it:hover h3{color:var(--gold2);font-style:italic}
+.pic{position:absolute;right:6%;top:50%;width:260px;height:180px;margin-top:-90px;opacity:0;transform:scale(.9) rotate(-3deg);transition:opacity .5s,transform .7s var(--ease);pointer-events:none;overflow:hidden;z-index:3;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.it:hover .pic{opacity:1;transform:none}
+.full{position:relative;z-index:2;min-height:78vh;display:flex;align-items:center;overflow:hidden;background:#000}
+.full img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;will-change:transform}
+.full::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,20,38,.88),rgba(11,20,38,.35) 70%)}
+.full .c{position:relative;z-index:2;padding:0 var(--pad);max-width:1100px}
+.full h2{font-size:clamp(2.8rem,7vw,7rem);font-weight:400;letter-spacing:-.02em}
+.full p{margin-top:26px;max-width:32em;font-size:1.2rem;color:#D6DFEE}
+.vals{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;gap:0;border-top:1px solid rgba(255,255,255,.18)}
+.vals div{padding:26px 28px 0 0}.vals h3{font-size:2rem;font-style:italic;color:var(--gold2)}.vals p{margin-top:8px;color:var(--soft);font-size:.98rem}
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:70px;align-items:end}
+.contact dl{margin:0;display:grid;grid-template-columns:130px 1fr;border-top:1px solid rgba(255,255,255,.18)}
+.contact dt,.contact dd{margin:0;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.18)}.contact dt{color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;padding-top:20px}.contact dd{color:var(--soft)}
+footer{position:relative;z-index:2;padding:36px var(--pad) 26px;border-top:1px solid rgba(255,255,255,.14)}
+footer .g{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}footer img{height:72px;width:auto}footer p{color:var(--soft)}
+footer .small{font-size:.82rem;color:#8798B5;margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+@media (max-width:900px){
+ header .in{height:80px}.brand img{height:54px}.burger{display:block}
+ nav{display:none;position:absolute;left:0;right:0;top:80px;background:rgba(11,20,38,.98);flex-direction:column;align-items:stretch;gap:0;padding:8px var(--pad) 22px}
+ .nav-open nav{display:flex}nav a{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.12)}nav a.cta{text-align:center;margin-top:14px}
+ .it{grid-template-columns:44px 1fr;gap:6px 14px}.it p{grid-column:2}.pic{display:none}
+ .vals{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr;gap:40px}#glow{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hero img,.hero h1 .l span{animation:none!important}#glow{display:none}html{scroll-behavior:auto}*{transition-duration:.01s!important}}
+.still .hero img,.still .hero h1 .l span{animation:none!important}.still .hero{min-height:900px}.still #glow{display:none}.still .full{min-height:700px}
+</style>
+</head>
+<body>
+<div id="glow" aria-hidden="true"></div>
+<header id="hd"><div class="in">
+ <a class="brand" href="#top" aria-label="BinBuddy Laos"><img src="../shared/logo-full-dark.svg" alt="BinBuddy Laos" width="141" height="66"></a>
+ <button class="burger" data-nav-toggle aria-controls="nav" aria-expanded="false"><span class="sr">Open menu</span><i></i><i></i><i></i></button>
+ <nav id="nav" aria-label="Primary"><a href="#services">Services</a><a href="#about">Our story</a><a href="#contact">Contact</a><a class="cta" href="#contact">Get service</a></nav>
+</div></header>
+<main id="top">
+<section class="hero">
+ <img src="../shared/img/ferris.jpg" alt="The Ferris wheel on the Vientiane riverfront lit against the dusk sky" width="2000" height="1333">
+ <div class="c">
+  <h1><span class="l"><span>When the city</span></span><span class="l"><span>winds down, <em>we</em> don't.</span></span></h1>
+  <div class="r"><p>Almost 20 years of scheduled and on-call waste collection for households, businesses and organisations across Vientiane Capital.</p><a class="btn" href="#contact">Get service</a></div>
+ </div>
+</section>
+
+<section class="sec" id="services">
+ <p class="eye">What we do</p>
+ <h2>Four services, <em>one</em> standard.</h2>
+ <div class="list">
+  <div class="it"><span class="n">i.</span><h3>Households</h3><div><p>Regular pickup from your gate, on days agreed with you.</p><small>Days: to be confirmed</small></div><div class="pic"><img src="../shared/img/street-morning.jpg" alt="" width="1600" height="1200"></div></div>
+  <div class="it"><span class="n">ii.</span><h3>Businesses</h3><div><p>A steady round for shops, offices and restaurants, fitted to your hours.</p><small>Terms: to be confirmed</small></div><div class="pic"><img src="../shared/img/avenue.jpg" alt="" width="1200" height="798"></div></div>
+  <div class="it"><span class="n">iii.</span><h3>Bulky items</h3><div><p>On-call pickup for what will not fit a bin: furniture, offcuts, mattresses.</p><small>Booking: to be confirmed</small></div><div class="pic"><img src="../shared/img/old-street.jpg" alt="" width="1600" height="1200"></div></div>
+  <div class="it"><span class="n">iv.</span><h3>Recycling support</h3><div><p>Guidance on sorting what can be recycled and where to take it.</p><small>Drop-off points: to be confirmed</small></div><div class="pic"><img src="../shared/img/lotus-pond.jpg" alt="" width="1600" height="1200"></div></div>
+ </div>
+</section>
+
+<section class="full" id="about">
+ <img src="../shared/img/sunset.jpg" alt="Sunset over the Mekong at Vientiane" width="2000" height="1324" id="par">
+ <div class="c"><p class="eye">Our story</p><h2>Almost 20 years, <em>every</em> evening and every dawn.</h2><p>We collect scheduled and on-call waste across Vientiane Capital. Reliability is quiet work, and we have been doing it for a long time.</p></div>
+</section>
+
+<section class="sec">
+ <div class="vals" style="margin-top:0;border-top:0">
+  <div><h3>Local</h3><p>Focused on the capital's homes, shops and organisations.</p></div>
+  <div><h3>Dependable</h3><p>Clear pickup schedules you can plan around.</p></div>
+  <div><h3>Reachable</h3><p>A team for questions, changes and enquiries.</p></div>
+  <div><h3>Careful</h3><p>Waste handled with respect for people and the environment.</p></div>
+ </div>
+</section>
+
+<section class="sec" id="contact" style="padding-top:0">
+ <div class="contact">
+  <div><p class="eye">Contact</p><h2>Let us take care of <em>the rest.</em></h2><p style="margin-top:28px"><a class="btn" href="#top">Get service</a></p></div>
+  <dl><dt>Phone</dt><dd>To be confirmed</dd><dt>Email</dt><dd>To be confirmed</dd><dt>Messaging</dt><dd>To be confirmed</dd><dt>Office</dt><dd>To be confirmed</dd></dl>
+ </div>
+</section>
+</main>
+<footer><div class="g"><img src="../shared/logo-full-dark.svg" alt="BinBuddy Laos" width="154" height="72"><p>Waste collection for Vientiane Capital.</p></div>
+<p class="small">Design draft 9 of 10, new. Theme concept. Photographs from Wikimedia Commons (Basile Morin CC BY-SA 4.0; Jakub Hałun CC BY-SA 4.0 and others, see report); not BinBuddy's own.</p></footer>
+<script src="../shared/common.js"></script>
+<script>
+(function(){
+ var still=/[?&]still/.test(location.search);if(still)document.documentElement.classList.add('still');
+ var h=document.getElementById('hd');function f(){h.classList.toggle('solid',scrollY>40)}addEventListener('scroll',f,{passive:true});f();
+ var reduce=window.BB&&BB.reduceMotion();
+ var gl=document.getElementById('glow');
+ if(!reduce&&!still&&matchMedia('(pointer:fine)').matches){var x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,run=false;
+  addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;if(!run){run=true;requestAnimationFrame(loop)}});
+  function loop(){x+=(tx-x)*.12;y+=(ty-y)*.12;gl.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';if(Math.abs(tx-x)+Math.abs(ty-y)>.5)requestAnimationFrame(loop);else run=false}
+  gl.style.transform='translate('+x+'px,'+y+'px)'}
+ var par=document.getElementById('par'),t=false;
+ if(par&&!reduce)addEventListener('scroll',function(){if(t)return;t=true;requestAnimationFrame(function(){t=false;var r=par.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;par.style.transform='translateY('+(((r.top+r.height/2-innerHeight/2)/innerHeight)*-60).toFixed(1)+'px)'})},{passive:true});
+})();
+</script>
+</body></html>

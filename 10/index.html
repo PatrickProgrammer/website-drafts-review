@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BinBuddy Laos | Draft 10: Paper River</title>
+<link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+:root{--navy:#1E3660;--deep:#13254A;--leaf:#3C9648;--leafd:#2E7B38;--mint:#78CC7E;--gold:#EDA621;--paper:#FBF5E6;--ink:#17284A;--soft:#52607A;--h:"DM Serif Display",Georgia,"Noto Sans Lao Looped",serif;--b:"Nunito Sans","Noto Sans Lao Looped",system-ui,sans-serif;--pad:clamp(22px,5vw,84px);--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.06rem/1.7 var(--b);overflow-x:hidden}
+img,svg{display:block;max-width:100%}a{color:inherit}p{margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--h);font-weight:400;margin:0;line-height:1.02}
+header{position:absolute;left:0;right:0;top:0;z-index:30}
+header .in{display:flex;align-items:center;justify-content:space-between;height:96px;padding:0 var(--pad)}
+.brand{background:var(--paper);padding:8px 16px;box-shadow:0 6px 0 rgba(0,0,0,.08),0 12px 24px rgba(19,37,74,.25)}
+.brand img{height:56px;width:auto}
+nav{display:flex;gap:10px;align-items:center}
+nav a{text-decoration:none;font-weight:800;color:var(--navy);padding:10px 18px;transition:background .25s,color .25s}
+nav a:hover{background:var(--paper);color:var(--navy)}
+nav a.cta{background:var(--gold);color:var(--ink)}nav a.cta:hover{background:var(--paper)}
+.burger{display:none;width:48px;height:48px;border:2px solid var(--navy);background:none;color:var(--navy);cursor:pointer}
+.burger i{display:block;width:20px;height:2px;background:currentColor;margin:5px auto}
+.hero{position:relative;height:100vh;min-height:700px;overflow:hidden;background:linear-gradient(180deg,#F8D98F 0%,#F7E8C4 45%,#FBF5E6 100%)}
+.hero svg.sc{position:absolute;left:0;top:0;width:100%;height:100%}
+.ly{will-change:transform;transition:transform .5s var(--ease)}
+.hero .copy{position:absolute;z-index:5;left:var(--pad);top:50%;transform:translateY(-62%);max-width:760px}
+.hero h1{font-size:clamp(3.2rem,7.4vw,7.2rem);color:var(--navy);letter-spacing:-.01em}
+.hero h1 span{display:block;overflow:hidden;padding:.04em 0 .24em;margin-bottom:-.18em}.hero h1 span i{display:block;font-style:normal;animation:up 1.4s var(--ease) both}.hero h1 span:nth-child(2) i{animation-delay:.12s}.hero h1 span:nth-child(3) i{animation-delay:.24s}
+@keyframes up{from{transform:translateY(130%)}to{transform:none}}
+.hero p{margin-top:26px;font-size:1.15rem;max-width:25em;color:#1B2A48;font-weight:600;background:var(--paper);padding:16px 22px;box-shadow:0 5px 0 rgba(0,0,0,.1),0 14px 26px rgba(19,37,74,.18)}
+.btn{display:inline-block;text-decoration:none;font:800 1rem var(--b);padding:17px 34px;background:var(--navy);color:#fff;box-shadow:0 6px 0 #0E1C3B;transition:transform .16s var(--ease),box-shadow .16s,background .16s;margin-top:30px}
+.btn:hover{background:var(--leafd);box-shadow:0 6px 0 #1D5A27}.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #0E1C3B}
+.sun{animation:rise 3s var(--ease) both}
+@keyframes rise{from{transform:translateY(120px)}to{transform:none}}
+.boat{animation:drift 22s linear infinite}
+@keyframes drift{from{transform:translateX(-300px)}to{transform:translateX(1900px)}}
+.sec{padding:clamp(70px,9vw,140px) var(--pad);position:relative}
+.sec h2{font-size:clamp(2.4rem,5vw,4.6rem);color:var(--navy);max-width:12em}
+.sec .sub{color:var(--soft);margin-top:14px;max-width:34em;font-size:1.15rem}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:70px;align-items:start}
+.card{position:relative;background:#fff;padding:0 0 26px;box-shadow:0 5px 0 rgba(0,0,0,.06),0 24px 40px rgba(19,37,74,.14);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.card:nth-child(1){transform:rotate(-1.5deg)}.card:nth-child(2){transform:translateY(34px) rotate(1deg)}.card:nth-child(3){transform:rotate(-.8deg) translateY(10px)}.card:nth-child(4){transform:translateY(44px) rotate(1.6deg)}
+.card:hover{transform:translateY(-10px) rotate(0);box-shadow:0 8px 0 rgba(0,0,0,.06),0 34px 50px rgba(19,37,74,.2)}
+.card svg{width:100%;height:auto}
+.card h3{font-size:1.9rem;color:var(--navy);padding:22px 24px 0}
+.card p{padding:8px 24px 0;color:var(--soft);font-size:1rem}.card small{display:block;padding:10px 24px 0;font-weight:800;color:var(--leafd);font-size:.84rem}
+.band{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;left:0;right:0;top:-1px;height:70px;background:var(--paper);clip-path:polygon(0 0,100% 0,100% 30%,92% 70%,82% 25%,70% 80%,58% 35%,46% 90%,34% 30%,22% 75%,10% 25%,0 70%)}
+.band .sec{padding-top:clamp(120px,12vw,190px)}
+.band h2{color:#fff}.band .lede{font-size:1.25rem;color:#D3DEF0;max-width:34em;margin-top:24px}
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
+.vals div{background:rgba(255,255,255,.07);padding:24px 24px 26px;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.vals h3{font-size:1.6rem;color:var(--gold)}.vals p{color:#C9D6EA;margin-top:8px;font-size:.98rem}
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;margin-top:80px}
+.contact h2{font-size:clamp(2.2rem,4vw,3.6rem)}
+.note{background:var(--paper);color:var(--ink);padding:34px 38px;box-shadow:0 6px 0 rgba(0,0,0,.15);transform:rotate(1deg)}
+.note h3{font-size:1.9rem;color:var(--navy)}.note dl{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;margin:18px 0 6px}.note dt{font-weight:800;color:var(--leafd)}.note dd{margin:0;color:var(--soft)}
+footer{background:#0E1C3A;color:#C9D6EA;padding:36px var(--pad) 24px}
+footer .g{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}footer img{height:72px;width:auto}
+footer .small{font-size:.84rem;color:#9FB0CC;margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+@media (max-width:900px){
+ header .in{height:80px}.brand img{height:46px}.burger{display:block}
+ nav{display:none;position:absolute;left:0;right:0;top:80px;background:var(--paper);flex-direction:column;align-items:stretch;gap:0;padding:8px 0 18px}
+ .nav-open nav{display:flex}nav a{color:var(--navy);padding:15px var(--pad)}nav a.cta{margin:10px var(--pad) 0;text-align:center}
+ .hero{min-height:640px}.hero .copy{top:150px;transform:none}
+ .cards{grid-template-columns:1fr 1fr;gap:20px 20px}.card:nth-child(n){transform:none}.vals{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr}
+}
+@media (max-width:520px){.cards,.vals{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.hero h1 span i,.sun,.boat{animation:none!important}.ly{transition:none}html{scroll-behavior:auto}*{transition-duration:.01s!important}}
+.still .hero h1 span i,.still .sun,.still .boat{animation:none!important}.still .hero{height:900px}.still .boat{transform:translateX(1050px)}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <a class="brand" href="#top" aria-label="BinBuddy Laos"><img src="../shared/logo-full.svg" alt="BinBuddy Laos" width="119" height="56"></a>
+ <button class="burger" data-nav-toggle aria-controls="nav" aria-expanded="false"><span class="sr">Open menu</span><i></i><i></i><i></i></button>
+ <nav id="nav" aria-label="Primary"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a class="cta" href="#contact">Get service</a></nav>
+</div></header>
+<main id="top">
+<section class="hero" id="hero">
+ <svg class="sc" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <filter id="sh" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="-6" stdDeviation="6" flood-color="#13254A" flood-opacity=".28"/></filter>
+  </defs>
+  <g class="ly" data-d="4"><g class="sun"><circle cx="1180" cy="330" r="150" fill="#F7B93A" opacity=".35"/><circle cx="1180" cy="330" r="105" fill="#EDA621"/></g></g>
+  <g class="ly" data-d="8"><path d="M0 520 C150 440 280 500 420 450 C560 400 700 480 860 430 C1020 380 1160 470 1300 420 C1420 380 1520 430 1600 410 V900 H0Z" fill="#8FCB93" filter="url(#sh)"/></g>
+  <g class="ly" data-d="14"><path d="M0 590 C160 520 300 590 470 540 C640 490 780 580 960 530 C1140 480 1280 570 1440 520 C1520 496 1570 520 1600 510 V900 H0Z" fill="#5DB369" filter="url(#sh)"/></g>
+  <g class="ly" data-d="22"><path d="M0 660 C200 610 340 670 520 630 C700 590 880 670 1080 620 C1260 580 1440 650 1600 610 V900 H0Z" fill="#3C9648" filter="url(#sh)"/>
+   <g class="boat" transform="translate(-300 0)"><path d="M0 716 H130 L112 736 H20Z" fill="#1E3660"/><path d="M22 716 L22 690 H70 L70 716" fill="#EDA621"/></g></g>
+  <g class="ly" data-d="32"><path d="M0 730 C240 690 420 750 640 714 C860 680 1060 750 1280 712 C1420 690 1530 720 1600 706 V900 H0Z" fill="#2E7B38" filter="url(#sh)"/></g>
+  <g class="ly" data-d="46"><path d="M0 800 C260 770 460 830 700 796 C940 762 1160 826 1400 790 C1500 776 1560 788 1600 782 V900 H0Z" fill="#1E3660" filter="url(#sh)"/>
+   <g fill="#13254A"><path d="M120 800 C124 740 150 700 160 660 C170 700 196 740 200 800Z"/><path d="M1380 800 C1384 730 1410 690 1424 640 C1436 690 1462 730 1466 800Z"/></g></g>
+  <g class="ly" data-d="62"><path d="M0 870 C300 846 520 890 820 866 C1120 842 1380 888 1600 862 V900 H0Z" fill="#13254A"/></g>
+ </svg>
+ <div class="copy">
+  <h1><span><i>Quietly keeping</i></span><span><i>a capital</i></span><span><i>clean.</i></span></h1>
+  <p>Almost 20 years of scheduled and on-call waste collection for Vientiane Capital's homes, shops and organisations.</p>
+  <a class="btn" href="#contact">Get service</a>
+ </div>
+</section>
+
+<section class="sec" id="services">
+ <h2>Four services, cut to fit.</h2>
+ <p class="sub">Schedules, bin sizes and terms are confirmed when you sign up.</p>
+ <div class="cards" id="cards"></div>
+</section>
+
+<section class="band" id="about"><div class="sec">
+ <h2>Almost 20 years of showing up.</h2>
+ <p class="lede">We collect scheduled and on-call waste for households, businesses and organisations across Vientiane Capital. It is steady, careful work, repeated the same way every day.</p>
+ <div class="vals"><div><h3>Local</h3><p>Focused on the capital's homes, shops and organisations.</p></div><div><h3>Dependable</h3><p>Clear pickup schedules you can plan around.</p></div><div><h3>Reachable</h3><p>A team for questions and schedule changes.</p></div><div><h3>Careful</h3><p>Waste handled with respect for people and the environment.</p></div></div>
+ <div class="contact" id="contact"><div><h2>Arrange a collection.</h2><a class="btn" style="background:var(--gold);color:var(--ink);box-shadow:0 6px 0 #A97407" href="#top">Get service</a></div>
+  <div class="note"><h3>Contact</h3><dl><dt>Phone</dt><dd>To be confirmed</dd><dt>Email</dt><dd>To be confirmed</dd><dt>Office</dt><dd>To be confirmed</dd></dl></div></div>
+</div></section>
+</main>
+<footer><div class="g"><img src="../shared/logo-full-dark.svg" alt="BinBuddy Laos" width="154" height="72"><p>Waste collection for Vientiane Capital.</p></div>
+<p class="small">Design draft 10 of 10, new. Theme concept; layered paper-cut illustration only, no photographs.</p></footer>
+<script src="../shared/common.js"></script>
+<script>
+(function(){
+ var still=/[?&]still/.test(location.search);if(still)document.documentElement.classList.add('still');
+ var reduce=window.BB&&BB.reduceMotion();
+ var S=[['Households','Regular pickup from your gate.','Days: to be confirmed','#3C9648','#78CC7E'],['Businesses','A steady round fitted to your hours.','Terms: to be confirmed','#1E3660','#EDA621'],['Bulky items','On-call pickup for what will not fit a bin.','Booking: to be confirmed','#EDA621','#1E3660'],['Recycling support','Guidance on sorting and drop-off.','Drop-off points: to be confirmed','#78CC7E','#13254A']];
+ var C=document.getElementById('cards');
+ S.forEach(function(s,i){var d=document.createElement('article');d.className='card';
+  var art='<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="'+s[3]+'"/>'+
+   '<path d="M0 130 C60 100 110 140 170 112 C220 90 260 118 300 100 V200 H0Z" fill="'+s[4]+'" opacity=".85"/>'+
+   '<path d="M0 160 C70 136 130 170 200 146 C250 130 280 150 300 140 V200 H0Z" fill="#13254A" opacity=".55"/>'+
+   '<circle cx="'+(70+i*50)+'" cy="62" r="'+(24+i*3)+'" fill="'+(i==1?'#F7E8C4':'#FBF5E6')+'" opacity=".92"/>'+
+   (i==0?'<path d="M200 110 l0 -40 l30 0 l0 40z M196 70 h38 l-4 -10 h-30z" fill="#FBF5E6"/>':'')+
+   (i==1?'<rect x="190" y="70" width="26" height="60" fill="#FBF5E6"/><rect x="220" y="90" width="24" height="40" fill="#FBF5E6" opacity=".8"/>':'')+
+   (i==2?'<rect x="180" y="96" width="70" height="26" rx="4" fill="#FBF5E6"/><rect x="186" y="84" width="14" height="12" fill="#FBF5E6"/>':'')+
+   (i==3?'<g fill="none" stroke="#FBF5E6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M200 120 L220 84 L240 120Z"/></g>':'')+'</svg>';
+  d.innerHTML=art+'<h3>'+s[0]+'</h3><p>'+s[1]+'</p><small>'+s[2]+'</small>';C.appendChild(d)});
+ if(reduce||still)return;
+ var L=[].slice.call(document.querySelectorAll('.ly')),hero=document.getElementById('hero'),mx=0,my=0,sy=0,tick=false;
+ function apply(){tick=false;L.forEach(function(l){var d=+l.getAttribute('data-d');l.style.transform='translate('+(mx*d*-.6).toFixed(1)+'px,'+((sy*d*.18)).toFixed(1)+'px)'})}
+ hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;if(!tick){tick=true;requestAnimationFrame(apply)}});
+ addEventListener('scroll',function(){sy=Math.min(scrollY,innerHeight)/innerHeight*-120;if(!tick){tick=true;requestAnimationFrame(apply)}},{passive:true});
+})();
+</script>
+</body></html>

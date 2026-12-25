@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BinBuddy Laos | Draft 2: Lotus Bloom</title>
+<link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+:root{--navy:#1E3660;--deep:#132545;--leaf:#3C9648;--leaf-text:#2E7B38;--mint:#78CC7E;--gold:#EDA621;--sage:#E4EFE3;--sage2:#CFE2CF;--ink:#17284A;--soft:#4A5A74;
+--h:"Gabarito","Noto Sans Lao Looped",system-ui,sans-serif;--b:"Nunito Sans","Noto Sans Lao Looped",system-ui,sans-serif;--pad:clamp(20px,5vw,80px);--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.0625rem/1.7 var(--b);color:var(--ink);background:#F6F9F5;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--h);margin:0;line-height:1.08;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+p{margin:0}
+.wrap{width:min(100%,1240px);margin-inline:auto;padding-inline:var(--pad)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:96px}
+.brand img{height:64px;width:auto}
+nav{display:flex;align-items:center;gap:34px}
+nav a{text-decoration:none;font-weight:700;color:var(--navy);padding:6px 0;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 2px no-repeat;transition:background-size .3s var(--ease)}
+nav a:hover{background-size:100% 2px}
+nav a.cta{background:var(--navy);color:#fff;padding:12px 24px;border-radius:999px}
+nav a.cta:hover{background:var(--leaf)}
+.burger{display:none;width:48px;height:48px;border:1px solid var(--navy);border-radius:50%;background:none;color:var(--navy);cursor:pointer}
+.burger i{display:block;width:20px;height:2px;background:currentColor;margin:5px auto}
+
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 78% 55%,#2F7A4B 0%,#1B4A4E 38%,#132545 75%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:20px;min-height:700px;position:relative;z-index:2}
+.hero h1{font-size:clamp(2.9rem,5.8vw,5.4rem);color:#fff;font-weight:700}
+.hero .lead{font-size:1.22rem;color:#DCE8F2;margin-top:24px;max-width:29em}
+.btns{display:flex;gap:26px;margin-top:36px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font:700 1.02rem var(--h);padding:16px 32px;border-radius:999px;background:var(--gold);color:var(--ink);transition:background .16s,transform .16s var(--ease)}
+.btn:hover{background:#fff}.btn:active{transform:scale(.97)}
+.tl{font-weight:800;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:6px}
+.pond{position:relative;width:min(115%,820px);margin-left:-6%;aspect-ratio:1.1;cursor:pointer;background:none;border:0;padding:0;color:inherit}
+.pond svg{width:100%;height:100%;overflow:visible}
+.ring{fill:none;stroke:#BDEBD0;stroke-opacity:.28;stroke-width:1.5}
+.bloom .ring{animation:ring 5s var(--ease) both;transform-origin:450px 560px;transform-box:view-box}
+.bloom .ring:nth-child(2){animation-delay:.25s}.bloom .ring:nth-child(3){animation-delay:.5s}.bloom .ring:nth-child(4){animation-delay:.75s}.bloom .ring:nth-child(5){animation-delay:1s}
+@keyframes ring{from{transform:scale(.2);opacity:0}30%{opacity:1}to{transform:scale(1)}}
+.pt{transform-origin:0 0;transform:rotate(var(--a))}
+.bloom .pt{animation:op 2.4s var(--ease) both;animation-delay:calc(var(--d)*1s)}
+@keyframes op{from{transform:rotate(0deg) scale(.25);opacity:0}to{transform:rotate(var(--a));opacity:1}}
+.rays{transform-box:view-box;transform-origin:450px 560px;animation:spin 140s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glow{animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+.bloom .arc{animation:arc 1.6s 1.4s var(--ease) both}
+@keyframes arc{from{stroke-dasharray:0 900}to{stroke-dasharray:900 0}}
+.tail{position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.2)}
+header{position:relative;z-index:10}
+
+/* services index */
+.svc{padding:clamp(70px,9vw,130px) 0;background:#F6F9F5}
+.svc h2,.about h2{font-size:clamp(2.1rem,4vw,3.4rem);color:var(--navy);max-width:14em}
+.svc .sub{color:var(--soft);font-size:1.15rem;max-width:34em;margin-top:16px}
+.acc{display:flex;gap:14px;margin-top:50px;height:520px}
+.pn{position:relative;flex:1;border-radius:6px;overflow:hidden;cursor:pointer;color:#fff;background:#132545;transition:flex .7s var(--ease);min-width:0}
+.pn.on{flex:3.2}
+.pn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s}
+.pn:not(.on) img{filter:grayscale(.5) brightness(.7)}
+.pn.on img{transform:scale(1.04)}
+.pn::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(19,37,69,.92),rgba(19,37,69,.15) 62%)}
+.pn::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c);z-index:2}
+.pn .in{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:26px 28px}
+.pn .no{font:700 .9rem var(--h);letter-spacing:.14em;color:var(--c);display:block;margin-bottom:6px}
+.pn h3{font-size:clamp(1.5rem,2.4vw,2.2rem);white-space:nowrap;color:#fff;transition:font-size .3s}
+.pn:not(.on) h3{writing-mode:vertical-rl;transform:rotate(180deg);font-size:1.5rem;margin-top:10px}
+.pn:not(.on) .no{text-align:left}
+.pn .d{max-height:0;overflow:hidden;opacity:0;margin-top:0;color:#E4ECF6;max-width:26em;transition:max-height .5s var(--ease),opacity .4s,margin .4s}
+.pn.on .d{max-height:170px;opacity:1;margin-top:10px}
+.pn .d small{display:block;margin-top:8px;font-weight:700;color:#BDEBD0}
+.pn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.about{background:var(--deep);color:#fff;padding:clamp(70px,9vw,130px) 0;position:relative;overflow:hidden}
+.about h2{color:#fff;max-width:13em}
+.about .lo{position:absolute;right:-60px;top:-30px;width:520px;opacity:.07;pointer-events:none}
+.about .lede{font-size:1.25rem;color:#D3DEF0;max-width:36em;margin-top:22px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1px solid rgba(255,255,255,.22)}
+.row div{padding:26px 26px 0 0;border-right:1px solid rgba(255,255,255,.14);margin-right:26px}
+.row div:last-child{border:0;margin:0}
+.row h3{font-size:1.35rem;color:var(--gold)}
+.row p{margin-top:8px;color:#C9D6EA;font-size:1rem}
+.cta-row{margin-top:60px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.cta-row .btn{background:var(--gold);color:var(--ink)}.cta-row .btn:hover{background:#fff}
+.cta-row span{color:#C9D6EA}
+footer{background:#0E1C37;color:#C9D6EA;padding:44px 0 28px}
+footer .g{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+footer img{height:84px;width:auto}
+footer .small{font-size:.85rem;margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);color:#9FB0CC}
+@media (max-width:900px){
+  header .wrap{height:84px}.brand img{height:54px}
+  .burger{display:block}
+  nav{display:none;position:absolute;right:var(--pad);top:80px;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-radius:18px;padding:10px;min-width:220px;box-shadow:0 14px 40px rgba(19,37,69,.18);z-index:30}
+  .nav-open nav{display:flex}header{position:relative}nav a{padding:13px 16px}
+  .hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:30px}
+  .pond{width:100%;margin:0}
+  .acc{flex-direction:column;height:auto}.pn{min-height:90px;flex:none}.pn.on{min-height:340px}.pn h3{white-space:normal}
+  .row{grid-template-columns:1fr 1fr}.row div:nth-child(2){border:0;margin-right:0}
+}
+@media (max-width:520px){.row{grid-template-columns:1fr}.row div{border:0;margin:0;border-bottom:1px solid rgba(255,255,255,.14);padding:20px 0}}
+@media (prefers-reduced-motion:reduce){.bloom *{animation:none!important}*{transition-duration:.01s!important}html{scroll-behavior:auto}}
+.still *{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top" aria-label="BinBuddy Laos"><img src="../shared/logo-full.svg" alt="BinBuddy Laos" width="136" height="64"></a>
+  <button class="burger" data-nav-toggle aria-controls="nav" aria-expanded="false"><span class="sr">Open menu</span><i></i><i></i><i></i></button>
+  <nav id="nav" aria-label="Primary"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a class="cta" href="#contact">Get service</a></nav>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Waste collection that earns its quiet.</h1>
+    <p class="lead">For almost 20 years, BinBuddy Laos has kept the homes, shops and offices of Vientiane Capital clear of waste, on schedules people can set their week by.</p>
+    <div class="btns"><a class="btn" href="#contact">Get service</a><a class="tl" href="#services">Our services</a></div>
+  </div>
+  <button class="pond bloom" id="pond" type="button" aria-label="Lotus illustration. Press to replay its opening.">
+    <svg viewBox="0 0 900 820" aria-hidden="true">
+      <defs>
+        <path id="pet" d="M0 0 C46 -70 52 -170 0 -270 C-52 -170 -46 -70 0 0Z"/>
+        <radialGradient id="halo"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".85"/><stop offset=".5" stop-color="#EDA621" stop-opacity=".22"/><stop offset="1" stop-color="#EDA621" stop-opacity="0"/></radialGradient>
+        <linearGradient id="gA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1E3660"/><stop offset="1" stop-color="#2F6E7A"/></linearGradient>
+        <linearGradient id="gB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2E7B38"/><stop offset="1" stop-color="#78CC7E"/></linearGradient>
+        <linearGradient id="gC" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#EDA621"/><stop offset=".45" stop-color="#9BDB9F"/><stop offset="1" stop-color="#E9FFEA"/></linearGradient>
+      </defs>
+      <circle class="glow" cx="450" cy="400" r="330" fill="url(#halo)"/>
+      <g class="rays" opacity=".13" stroke="#fff" stroke-width="2"><path d="M450 560 L450 -200M450 560 L1000 100M450 560 L-100 100M450 560 L1100 560M450 560 L-200 560M450 560 L900 -50M450 560 L0 -50"/></g>
+      <g><ellipse class="ring" cx="450" cy="560" rx="430" ry="110"/><ellipse class="ring" cx="450" cy="560" rx="350" ry="90"/><ellipse class="ring" cx="450" cy="560" rx="270" ry="70"/><ellipse class="ring" cx="450" cy="560" rx="190" ry="48"/><ellipse class="ring" cx="450" cy="560" rx="110" ry="28"/></g>
+      <g transform="translate(450 560)" id="petals"></g>
+      <path class="arc" d="M200 650 Q450 720 700 650" fill="none" stroke="#EDA621" stroke-width="12" stroke-linecap="round"/>
+    </svg>
+  </button>
+</div><div class="tail"></div></section>
+
+<section class="svc" id="services"><div class="wrap">
+  <h2>Four services, one standard</h2>
+  <p class="sub">Choose a service to see how we approach it. Schedules, bin sizes and terms are confirmed when you sign up.</p>
+  <div class="acc" id="acc">
+    <article class="pn on" tabindex="0" style="--c:#78CC7E"><img src="../shared/img/street-morning.jpg" alt="A wide Vientiane road lined with shopfronts" width="1600" height="1200"><div class="in"><span class="no">01</span><h3>Households</h3><div class="d">Regular pickup from your gate, so bins never overflow and the lane stays clear.<small>Days: to be confirmed</small></div></div></article>
+    <article class="pn" tabindex="0" style="--c:#EDA621"><img src="../shared/img/avenue.jpg" alt="A broad tree-lined avenue in Vientiane" width="1200" height="798"><div class="in"><span class="no">02</span><h3>Businesses</h3><div class="d">A steady round for shops, offices and restaurants, fitted around your opening hours.<small>Terms: to be confirmed</small></div></div></article>
+    <article class="pn" tabindex="0" style="--c:#7FB5FF"><img src="../shared/img/old-street.jpg" alt="A side street with shopfronts and motorbikes" width="1600" height="1200"><div class="in"><span class="no">03</span><h3>Bulky items</h3><div class="d">On-call collection for furniture, offcuts and mattresses that will not fit a bin.<small>Booking: to be confirmed</small></div></div></article>
+    <article class="pn" tabindex="0" style="--c:#BDEBD0"><img src="../shared/img/lotus-pond.jpg" alt="Lotus leaves and flowers covering a pond in Laos" width="1600" height="1200"><div class="in"><span class="no">04</span><h3>Recycling support</h3><div class="d">Guidance on sorting what can be recycled and where to take it.<small>Drop-off points: to be confirmed</small></div></div></article>
+  </div>
+</div></section>
+
+<section class="about" id="about">
+  <svg class="lo" viewBox="0 0 700 640" aria-hidden="true"><g fill="#fff"><path d="M82 555 C200 570 280 640 320 740 L385 905 C230 870 100 720 82 555Z" transform="translate(0 -300)"/><path d="M728 555 C610 570 530 640 490 740 L425 905 C580 870 710 720 728 555Z" transform="translate(0 -300)"/><path d="M405 385 C470 470 500 600 495 700 C490 800 450 880 405 905 C360 880 320 800 315 700 C310 600 340 470 405 385Z" transform="translate(0 -300)"/></g></svg>
+  <div class="wrap" style="position:relative">
+    <h2>Almost 20 years of showing up</h2>
+    <p class="lede">We collect scheduled and on-call waste for households, businesses and organisations across Vientiane Capital. Consistency is the whole job, and it is what our customers notice most when it is missing.</p>
+    <div class="row">
+      <div><h3>Local</h3><p>Focused on the capital's homes, shops and organisations.</p></div>
+      <div><h3>Dependable</h3><p>Clear pickup schedules you can plan around.</p></div>
+      <div><h3>Reachable</h3><p>A team for questions, schedule changes and enquiries.</p></div>
+      <div><h3>Careful</h3><p>Waste handled with respect for people and the environment.</p></div>
+    </div>
+    <div class="cta-row" id="contact"><a class="btn" href="#top">Get service</a><span>Phone and email: to be confirmed</span></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><div class="g"><img src="../shared/logo-full-dark.svg" alt="BinBuddy Laos" width="179" height="84"><p>Waste collection for Vientiane Capital.<br>Contact details: to be confirmed.</p></div>
+<p class="small">Design draft 2 of 10, improved. Theme concept. Photographs from Wikimedia Commons (credits in report); not BinBuddy's own.</p></div></footer>
+<script src="../shared/common.js"></script>
+<script>
+(function(){
+  var pond=document.getElementById('pond'),NS='http://www.w3.org/2000/svg',g=document.getElementById('petals');
+  function L(n,span,fill,sc,d0){for(var i=0;i<n;i++){var a=-span+2*span*i/(n-1);var w=document.createElementNS(NS,'g');w.setAttribute('class','pt');w.style.setProperty('--a',a+'deg');w.style.setProperty('--d',(d0+Math.abs(a)/220).toFixed(2));var u=document.createElementNS(NS,'use');u.setAttribute('href','#pet');u.setAttribute('fill',fill);u.setAttribute('stroke','#fff');u.setAttribute('stroke-opacity','.25');u.setAttribute('stroke-width','2');u.setAttribute('transform','scale('+sc+')');w.appendChild(u);g.appendChild(w)}}
+  L(9,86,'url(#gA)',1.0,0);L(7,66,'url(#gB)',.9,.25);L(5,44,'url(#gB)',.74,.5);L(3,22,'url(#gC)',.56,.75);
+  var c=document.createElementNS(NS,'g');c.innerHTML='<circle cx="0" cy="-70" r="34" fill="#EDA621"/><circle cx="0" cy="-70" r="18" fill="#FFE9A8"/>';g.appendChild(c);
+  if(/[?&]still/.test(location.search)){document.documentElement.classList.add('still');pond.classList.remove('bloom')}
+  pond.addEventListener('click',function(){pond.classList.remove('bloom');void pond.offsetWidth;pond.classList.add('bloom')});
+  var ps=[].slice.call(document.querySelectorAll('.pn'));
+  function pick(p){ps.forEach(function(x){x.classList.toggle('on',x===p)})}
+  ps.forEach(function(p){p.addEventListener('mouseenter',function(){pick(p)});p.addEventListener('focus',function(){pick(p)});p.addEventListener('click',function(){pick(p)})});
+  var q=location.search.match(/[?&]tab=(\d)/);if(q)pick(ps[+q[1]]);
+})();
+</script>
+</body></html>
